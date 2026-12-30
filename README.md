@@ -24,9 +24,13 @@ permalink: "/short-name/"
 - `series` and `year` are optional. `year` is the year of the event.
 - `listed: false` keeps a page at its address but out of the library. It is used where the old site had two posts for one video.
 
+New uploads are added for you every Monday from the channel's feed (`.github/workflows/new-videos.yml`). The art form, series and year are guessed from the video's title and description, so look at each new file and correct it. To run it by hand: `python3 scripts/new_videos.py`.
+
+- `uploaded` is the date the video went on YouTube. The yearly reports count these.
+
 ## Yearly reports
 
-Each year is a file in `_reports/`. Replace the text, delete lines from `missing` as they are supplied, and set `status` to one of the keys in `_data/report_status.yml`. For a new year, copy the last file and raise `order` by one.
+Each year is a file in `_reports/`. Replace the text, delete lines from `missing` as they are supplied, and set `status` to one of the keys in `_data/report_status.yml`. For a new year, copy the last file and raise `order` by one. `year_from: 2026` lists what the channel published from April 2026 to March 2027.
 
 ## Other pages
 

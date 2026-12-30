@@ -1,0 +1,22 @@
+name: Add new YouTube videos
+on:
+  schedule: [{cron: '30 2 * * 1'}]  # Mondays, 8 AM in Bengaluru
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/new_videos.py
+      - run: |
+          git add _recordings
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add new videos from YouTube'
+          git push
+          # A push made with the workflow's own token does not rebuild Pages, so ask for it.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
