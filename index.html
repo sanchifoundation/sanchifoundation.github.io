@@ -1,0 +1,69 @@
+---
+layout: default
+body_class: home
+description: Watch and listen to Karnataka's theatre, Yakshagana, Talamaddale, music and talks, recorded and kept free by Sanchi Foundation.
+---
+{% assign all = site.recordings | where: "listed", true %}<section class="hero">
+  <img class="face l" src="{{ '/assets/img/hero-kathakali.jpg' | relative_url }}" alt="Kathakali performer in green pacha make-up" width="620" height="743">
+  <img class="face r" src="{{ '/assets/img/hero-yakshagana.jpg' | relative_url }}" alt="Yakshagana performer in a gold headdress and tusked make-up" width="613" height="743">
+  <div class="inner">
+    <h1><span lang="kn">ನಾಳೆಗಾಗಿ ದಾಖಲೆ</span>Karnataka's stages, songs and talks, kept for everyone</h1>
+    <form action="{{ '/video/' | relative_url }}" role="search">
+      <label class="vh" for="hq">Search the archive in English or Kannada</label>
+      <input id="hq" name="q" type="search" placeholder="Play, artist, raga, ಹೆಸರು…">
+      <button>Search</button>
+    </form>
+    <p>{{ all.size }} recordings, free to watch, share and teach with.</p>
+  </div>
+</section>
+<nav class="forms" aria-label="Browse by art form">
+{% for f in site.data.forms %}{% assign c = site.recordings | where: "listed", true | where: "form", f.name %}<a href="{{ '/video/' | relative_url }}?form={{ f.name | url_encode }}"><span lang="kn">{{ f.kn }}</span><b>{{ f.name }}</b><i>{{ c.size }}</i></a>
+{% endfor %}</nav>
+
+{% assign picks = "zNiJxHfyRNU,fp5yBOxtmE8,OgHqGJMvceM,KCP_hjov67E,bEFX6YTVIF4,VnxdLnjn9gc,5d4kxUs9NTY,v492sg9KLBY" | split: "," %}
+<section class="wrap"><h2>Good places to start</h2>
+<ul class="cards">{% for p in picks %}{% assign r = site.recordings | where: "youtube", p | first %}{% if r %}{% include card.html r=r %}{% endif %}{% endfor %}</ul>
+<p><a href="{{ '/video/' | relative_url }}">Browse all {{ all.size }} recordings</a></p></section>
+
+<section class="listen"><div class="wrap two">
+  <div><h2>Put it on and listen</h2>
+  <p>Theatre songs, concerts, Talamaddale and lectures play one after another, so you can listen while you do something else.</p>
+  <p><a class="btn" href="{{ '/audio/' | relative_url }}">Start listening</a></p></div>
+  <img src="{{ '/assets/img/listen.jpg' | relative_url }}" alt="Kathakali performers on stage" loading="lazy">
+</div></section>
+
+<section class="wrap"><h2>We’re doing this for the future</h2>
+<div class="two"><div>
+<p>History is written based on various knowledge sources documented from time to time. In Karnataka, not enough of that documentation exists. Some collections are exclusive and difficult for most people to reach, and they are not centralised for easy access. Keeping all this in mind, some of us got together to start a portal for documentation. We named it Sanchi Foundation.</p>
+<p><a href="{{ '/about-sanchi/' | relative_url }}">Read our story</a></p>
+</div><div class="yt" data-id="l0ew5694-H8" data-title="Sanchi Foundation, archiving for future"></div></div>
+<dl class="work">
+<div><dt>Documenting art</dt><dd>Capturing the human expression of creative skill and imagination, to pass that knowledge to the next generation.</dd></div>
+<div><dt>Archiving history</dt><dd>Documenting the knowledge of the learned people among us creates an archive for the future.</dd></div>
+<div><dt>Visual culture</dt><dd>Collective human achievement is better captured in audio-visual form, to relive those moments for generations to come.</dd></div>
+<div><dt>Digitising literature</dt><dd>Inscriptions, manuscripts, books and many other forms of knowledge need preserving in the latest possible technology.</dd></div>
+</dl></section>
+
+<section class="wrap"><h2>Projects</h2>
+<ul class="proj">{% assign ps = site.projects | reverse %}{% for p in ps limit: 6 %}<li><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="" loading="lazy"><span>{{ p.title }}</span></a></li>{% endfor %}</ul>
+<p><a href="{{ '/projects/' | relative_url }}">See all projects</a></p></section>
+
+<section class="sanchaya"><div class="wrap two">
+  <div><h2><span lang="kn">ಸಂಚಯ</span> Sanchaya, our partner in Kannada technology</h2>
+  <p>Sanchi supports Sanchaya as an institution, so that volunteers who have built Kannada’s research tools, fonts and digital libraries can keep going.</p>
+  <p><a href="{{ '/sanchaya/' | relative_url }}">Meet Sanchaya</a></p></div>
+  <img class="logo" src="{{ '/assets/img/05-logo_final.png' | relative_url }}" alt="Sanchaya" loading="lazy">
+</div></section>
+
+<section class="wrap two give"><div><h2>Help record the next performance</h2>
+<p>Our work happens through donations and community participation. Donations to Sanchi Foundation (R) get 80G income tax exemption.</p>
+<p><a class="btn" href="{{ '/support-us/' | relative_url }}">Donate</a></p></div>
+<div><h2>See what your support has done</h2><p>The 2022–2025 report covers 126 videos documented and more than 30 open Kannada portals.</p>
+<p><a href="{{ '/reports/' | relative_url }}">Read our annual reports</a></p></div></section>
+
+<section class="wrap partners"><h2>Our partners and sponsors</h2><p>
+<a href="https://sanchaya.org"><img src="{{ '/assets/img/05-logo_final.png' | relative_url }}" alt="Sanchaya" loading="lazy"></a>
+<a href="https://ninasam.org"><img src="{{ '/assets/img/05-ninasam_logo.png' | relative_url }}" alt="Ninasam" loading="lazy"></a>
+<a href="https://kannadapustaka.org/"><img src="{{ '/assets/img/05-Kannadapustakalogo2019d.png' | relative_url }}" alt="Kannada Pustaka" loading="lazy"></a>
+<a href="http://www.kaniyam.com/"><img src="{{ '/assets/img/07-kaniyam-logo-1.png' | relative_url }}" alt="Kaniyam" loading="lazy"></a></p>
+<p><a href="{{ '/contact-us/' | relative_url }}">Become a sponsor</a></p></section>

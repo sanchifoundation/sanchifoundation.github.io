@@ -1,0 +1,11 @@
+---
+title: Ninasam archive
+title_kn: ನೀನಾಸಮ್, ಹೆಗ್ಗೋಡು
+permalink: /ninasam-archive/
+---
+<p>Ninasam, Heggodu is one of the finest theatre institutes in India. With its multifaceted activities in the field of art and culture, it has groomed innumerable intellectuals, theatre personalities and filmmakers. It is one of the best repertory, with some of the iconic productions in the history of theatre in India. The two-decade-old repertory has seen over a hundred shows for each play every year! Most of Ninasam’s productions are documented through photographs and write-ups. However, with the advent of new technologies and a pressing sense of documentation, Ninasam has set foot into audio-visual documentation.</p>
+
+<h2>Explore the archive</h2>
+<ul>{% assign ss = "Ninasam Theatre Institute,Ninasam Tirugata,Ninasam Samskruti Shibira,Ninasam theatre songs,Conversations with the arts,Ninasam Summer Workshop" | split: "," %}{% for s in ss %}{% assign c = site.recordings | where: "listed", true | where: "series", s %}<li><a href="/video/?series={{ s | url_encode }}">{{ s }}</a>, {{ c.size }} recordings</li>{% endfor %}</ul>
+<h2>We thank the Ninasam community, Heggodu</h2><p>And all who helped this project, directly and indirectly.</p>
+<p>Ninasam Plays Documentation Project 2015 by <a href="/project/ninasam-documentation-project/">Sanchi Foundation, Bengaluru</a> is licensed under a <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.</p>

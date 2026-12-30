@@ -1,0 +1,20 @@
+---
+layout: default
+title: Watch
+permalink: /video/
+description: Search and filter every Sanchi Foundation recording by art form, series and year.
+---
+{% assign all = site.recordings | where: "listed", true %}<div class="wrap lib"><h1>Watch</h1>
+<form id="filters" role="search">
+  <p class="grow"><label for="q">Search in English or Kannada</label><input id="q" name="q" type="search" placeholder="Title, artist, writer, director"></p>
+  <p><label for="form">Art form</label><select id="form" name="form"><option value="">All</option>{% for f in site.data.forms %}<option>{{ f.name }}</option>{% endfor %}</select></p>
+  <p><label for="series">Series</label><select id="series" name="series"><option value="">All</option>{% assign gs = site.recordings | where: "listed", true | group_by: "series" | sort: "name" %}{% for g in gs %}{% if g.name != "" %}<option>{{ g.name }}</option>{% endif %}{% endfor %}</select></p>
+  <p><label for="year">Year</label><select id="year" name="year"><option value="">All</option>{% assign gy = site.recordings | where: "listed", true | group_by: "year" | sort: "name" | reverse %}{% for g in gy %}{% if g.name != "" %}<option>{{ g.name }}</option>{% endif %}{% endfor %}</select></p>
+  <p><button type="reset">Clear</button></p>
+</form>
+<p class="note">Years are the year of the event or production, where the recording’s notes give one.</p>
+<p id="count" role="status">{{ all.size }} recordings</p>
+<ul class="cards" id="lib" data-index="{{ '/search.json' | relative_url }}">{% assign rs = site.recordings | where: "listed", true | sort: "date" | reverse %}{% for r in rs %}{% include card.html r=r %}
+{% endfor %}</ul>
+<p id="none" hidden>No recordings match. Try fewer words, or the other script: many titles are in both English and Kannada.</p>
+</div>

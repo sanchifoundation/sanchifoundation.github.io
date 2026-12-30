@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% seo %}
+{% feed_meta %}
+<link rel="icon" href="{{ '/assets/img/sanchi-logo.png' | relative_url }}">
+<link rel="preload" href="{{ '/assets/fonts/anek-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body class="{{ page.body_class }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/sanchi-logo.png' | relative_url }}" alt="Sanchi Foundation" width="47" height="56"></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    {% for n in site.data.nav %}<a href="{{ n.url | relative_url }}"{% if page.url == n.url %} aria-current="page"{% endif %}>{{ n.label }}</a>
+    {% endfor %}<a class="btn" href="{{ '/support-us/' | relative_url }}">Donate</a>
+  </nav>
+</header>
+<main id="main">
+{{ content }}
+</main>
+<footer class="foot">
+  <div>
+    <p><strong>Sanchi Foundation ®</strong></p>
+    <p>A not-for-profit documenting audio-visual heritage since 2014.</p>
+    <p><a href="mailto:{{ site.email }}">{{ site.email }}</a><br><a href="tel:{{ site.phone | remove: ' ' }}">{{ site.phone }}</a></p>
+  </div>
+  <nav aria-label="Archive"><strong>Archive</strong>
+    <a href="{{ '/video/' | relative_url }}">All recordings</a>
+    <a href="{{ '/audio/' | relative_url }}">Listen</a>
+    <a href="{{ '/ninasam-archive/' | relative_url }}">Ninasam archive</a>
+    <a href="{{ '/mantapa-prabhakara-upadhya/' | relative_url }}">Mantap Prabhakara Upadhya</a>
+    <a href="{{ '/kaavya-kannadi/' | relative_url }}">Kaavya Kannadi</a>
+    <a href="{{ '/books/' | relative_url }}">Books</a>
+  </nav>
+  <nav aria-label="Foundation"><strong>Foundation</strong>
+    <a href="{{ '/about-sanchi/' | relative_url }}">About</a>
+    <a href="{{ '/team/' | relative_url }}">Team</a>
+    <a href="{{ '/reports/' | relative_url }}">Annual reports</a>
+    <a href="{{ '/governance/' | relative_url }}">Governance and tax status</a>
+    <a href="{{ '/events/' | relative_url }}">Events</a>
+    <a href="{{ '/contact-us/' | relative_url }}">Contact</a>
+  </nav>
+  <nav aria-label="Follow"><strong>Follow</strong>
+    <a href="{{ site.youtube }}">YouTube</a>
+    <a href="{{ site.facebook }}">Facebook</a>
+    <a href="{{ site.x_url }}">X</a>
+    <a href="{{ '/feed/recordings.xml' | relative_url }}">RSS feed</a>
+  </nav>
+  <p class="lic">Except where noted, content on this site is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>.</p>
+</footer>
+<script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+</body>
+</html>

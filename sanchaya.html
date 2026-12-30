@@ -1,0 +1,39 @@
+---
+title: Sanchaya
+title_kn: ಸಂಚಯ
+permalink: /sanchaya/
+description: Why Sanchi Foundation supports Sanchaya, the volunteer platform for Kannada language technology and research.
+---
+<img src="/assets/img/05-logo_final.png" alt="Sanchaya logo" width="456" height="140">
+<p class="lead">Sanchi Foundation supports Sanchaya as an institution, so that years of collective work on Kannada language technology keep their momentum.</p>
+<p><a href="https://sanchaya.org">Sanchaya</a> is a platform for Kannada language technology, research and study. It began in 2010 and has been carried by volunteers since 2011. It has no commercial interest: its purpose is to strengthen the technical capacity for research in Kannada language and literature.</p>
+<p lang="kn">ಕನ್ನಡ ಮತ್ತು ತಂತ್ರಜ್ಞಾನ ಕ್ಷೇತ್ರದಲ್ಲಿ ಕೆಲಸ ಮಾಡುವ ಉದ್ದೇಶದಿಂದ ಹುಟ್ಟಿಕೊಂಡದ್ದು ‘ಸಂಚಯ’. ತಂತ್ರಜ್ಞಾನವನ್ನು ಭಾಷೆ ಮತ್ತು ಸಾಹಿತ್ಯಿಕ ಸಂಶೋಧನೆಗಳಿಗೆ ಬಳಸುವ ಸಾಧ್ಯತೆಯನ್ನು ‘ಸಂಚಯ’ ಶೋಧಿಸುತ್ತಿದೆ.</p>
+<h2>Why support an institution</h2>
+<p>Tools for a language are never finished. A search engine for vachanas, a revived typeface or a scanned magazine needs servers, upkeep and people long after its launch. Single projects can be crowdfunded. Continuity needs an institution behind it.</p>
+<p>Developing technology around a language is part of developing the language itself. Sanchaya’s founding idea is that this takes everyone together: ordinary speakers, technologists, businesses, government and voluntary organisations.</p>
+<h2>What Sanchaya works on</h2>
+<ul>
+<li><strong>Literature:</strong> bringing Kannada writing, from the ninth-century Kavirajamarga onwards, to readers online.</li>
+<li><strong>Research:</strong> open research tools for students, linguists and scientists.</li>
+<li><strong>Digitisation:</strong> preserving out-of-copyright works, and living authors’ works with their permission under Creative Commons.</li>
+<li><strong>Study:</strong> opening Kannada literature to readers without barriers.</li>
+<li><strong>Community:</strong> platforms where language lovers, students and technologists build together.</li>
+</ul>
+<h2>What the collective has built</h2>
+<ul>
+<li><strong><a href="https://vachana.sanchaya.net">Vachana Sanchaya</a></strong>, a research platform for the complete vachana volumes.</li>
+<li><strong>Daasa Sanchaya</strong>, 13,973 keertanes searchable by word and by poet.</li>
+<li><strong>Pustaka Sanchaya</strong>, a Kannada book finder. Metadata for more than 6,000 books has been put into Kannada and made available at the Internet Archive.</li>
+<li><strong>Samooha Sanchaya</strong>, a crowdsourcing platform. Its first project put over 2,000 book titles from the Osmania University digital library into Kannada.</li>
+<li><strong><a href="https://fonts.sanchaya.net">Font revival</a></strong>, including the Karnata F. Kittel typeface released on 13 November 2022.</li>
+<li><strong>Book digitisation</strong> with the Servants of Knowledge community, with Sanchi Foundation as its backbone.</li>
+<li><strong>Hejje</strong>, a gathering on Kannada and technology. <a href="/video/?series=Sanchaya+Hejje">Watch the 2012 talks</a>.</li>
+</ul>
+<h2>How Sanchi Foundation helps</h2>
+<p>Donations for Sanchaya’s work are received through Sanchi Foundation, which makes them eligible for 80G income tax exemption. Sanchaya says contributions go to:</p>
+<ul><li>server costs and upkeep</li><li>Kannada digitisation</li><li>development of language technology</li><li>shaping and supporting new research</li></ul>
+<h2 id="support">Keep the work going</h2>
+<form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="{{ site.razorpay_sanchaya }}" async></script></form>
+<p>You can also adopt a project and its upkeep, start a new one with your own team, or give time to coding, digitising and maintenance. Write to <a href="mailto:{{ site.email }}?subject=Supporting%20Sanchaya">{{ site.email }}</a> or see <a href="https://sanchaya.org/support-us/">Sanchaya’s own support page</a>.</p>
+<h2>Explore every open portal</h2>
+<section class="portals">{% for g in site.data.portals %}{% unless g.group contains "Main" %}<h3>{{ g.group }}</h3><p>{{ g.about }}</p><ul>{% for l in g.links %}<li><a href="{{ l.url }}">{{ l.name }}</a></li>{% endfor %}</ul>{% endunless %}{% endfor %}</section>

@@ -1,0 +1,8 @@
+---
+title: Books
+permalink: /books/
+description: Digitised Kannada books and periodicals from Sanchaya and Servants of Knowledge.
+---
+<p>Experience the power of words through digitised books. Our books are searchable in the digital library run by Sanchaya, with scans from the Servants of Knowledge community held at the Internet Archive.</p>
+<p><a class="btn" href="https://digital.sanchaya.net/">Search the digital library</a></p>
+<section class="portals">{% for g in site.data.portals %}{% if g.group contains "Author" or g.group contains "Magazine" %}<h2>{{ g.group }}</h2><p>{{ g.about }}</p><ul>{% for l in g.links %}<li><a href="{{ l.url }}">{{ l.name }}</a></li>{% endfor %}</ul>{% endif %}{% endfor %}</section>

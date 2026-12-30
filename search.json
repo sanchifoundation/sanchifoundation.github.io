@@ -1,0 +1,6 @@
+---
+layout: null
+sitemap: false
+---
+{ {% for r in site.recordings %}{{ r.url | relative_url | jsonify }}: {{ r.content | strip_html | normalize_whitespace | truncate: 700, "" | append: " " | append: r.topics | downcase | jsonify }}{% unless forloop.last %},{% endunless %}
+{% endfor %} }

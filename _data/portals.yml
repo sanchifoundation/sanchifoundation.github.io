@@ -1,0 +1,66 @@
+- group: "Main Portals"
+  about: "Central homes for Sanchi Foundation and Sanchaya, with links to all projects."
+  links:
+    - { name: "sanchifoundation.org", url: "https://sanchifoundation.org" }
+    - { name: "sanchaya.org", url: "https://sanchaya.org" }
+    - { name: "digital.sanchaya.net", url: "https://digital.sanchaya.net" }
+    - { name: "sanchaya.github.io", url: "https://sanchaya.github.io" }
+- group: "Fonts & Language Technology"
+  about: "Reviving historical Kannada typefaces and building open language tools for the digital era."
+  links:
+    - { name: "Fonts Sanchaya", url: "https://fonts.sanchaya.net" }
+    - { name: "Pada Sanchaya", url: "https://pada.sanchaya.net" }
+    - { name: "OCR Sanchaya", url: "https://ocr.sanchaya.net" }
+    - { name: "Kittel Sanchaya", url: "https://kittel.sanchaya.net" }
+    - { name: "ISBN Search", url: "https://isbn.sanchaya.net" }
+    - { name: "Vachana Sanchaya", url: "https://vachana.sanchaya.net" }
+- group: "Author Digital Archives"
+  about: "Personal literary archives of Kannada's most celebrated authors, freely searchable online."
+  links:
+    - { name: "K.V. Subbanna Sanchaya", url: "https://kvsubbanna.sanchaya.net" }
+    - { name: "D.S. Nagabhushana Sanchaya", url: "https://dsn.sanchaya.net" }
+    - { name: "Gaurish Kaikini Sanchaya", url: "https://kaikini.sanchaya.net" }
+    - { name: "P.V. Narayana Sanchaya", url: "https://pvn.sanchaya.net" }
+    - { name: "Srinivas Havanur Sanchaya", url: "https://havanur.sanchaya.net" }
+    - { name: "G.T. Narayana Rao Sanchaya", url: "https://gtn.sanchaya.net" }
+    - { name: "A.P. Malathi Sanchaya", url: "https://apmalathi.sanchaya.net" }
+    - { name: "Pavem Acharya Sanchaya", url: "https://pavem.sanchaya.net" }
+    - { name: "O. L. Nagabhushana Swamy Sanchaya", url: "https://oln.sanchaya.net" }
+    - { name: "B.H. Shridhar Sanchaya", url: "https://bhshridhar.sanchaya.net" }
+    - { name: "T.R. Anantharamu Sanchaya", url: "https://tranantharamu.sanchaya.net" }
+    - { name: "R.V. Bhandari Sanchaya", url: "https://rvbhandari.sanchaya.net" }
+- group: "Magazine & Periodical Archives"
+  about: "Beloved Kannada magazines and journals digitised and made permanently accessible."
+  links:
+    - { name: "Kasturi (50 yrs)", url: "https://kasturi.sanchaya.net" }
+    - { name: "Ninasam Maathukathe", url: "https://maathukathe.sanchaya.net" }
+    - { name: "Bhavana", url: "https://bhavana.sanchaya.net" }
+    - { name: "Hosatu", url: "https://hosatu.sanchaya.net" }
+    - { name: "Antaranga", url: "https://antaranga.sanchaya.net" }
+    - { name: "Hosa Manushya", url: "https://hosamanushya.sanchaya.net" }
+    - { name: "Kuthuhali", url: "http://kuthuhali.sanchaya.net" }
+    - { name: "Honganasu", url: "https://honganasu.sanchaya.net" }
+    - { name: "Kanaka Vijnana", url: "https://kanaka.sanchaya.net" }
+    - { name: "Siddhaganga", url: "https://siddhaganga.sanchaya.net" }
+    - { name: "Kaanana", url: "https://kaanana.sanchaya.net" }
+    - { name: "Ondane Maale", url: "https://ondanemaale.sanchaya.net" }
+- group: "Special & Institutional Archives"
+  about: "Partnering with institutions to bring historical collections permanently online."
+  links:
+    - { name: "Gandhi Sanchaya", url: "https://gandhi.sanchaya.net" }
+    - { name: "Yakshagana Sanchaya", url: "https://yakshagana.sanchaya.net" }
+    - { name: "Kagga Sanchaya", url: "https://kagga.sanchaya.net" }
+    - { name: "Kamat Sanchaya", url: "https://kamat.sanchaya.net" }
+    - { name: "Arebashe Sanchaya", url: "https://arebashe.sanchaya.net" }
+    - { name: "Konkani Sanchaya", url: "https://konkani.sanchaya.net" }
+    - { name: "Tulu Sanchaya", url: "https://tulu.sanchaya.net" }
+    - { name: "SSACC Sanchaya", url: "https://ssacc.sanchaya.net" }
+- group: "Publishers, Research & GitHub"
+  about: "Resources for publishers, researchers, and open-source contributors to Kannada digital culture."
+  links:
+    - { name: "Publishers Sanchaya", url: "https://publishers.sanchaya.net" }
+    - { name: "Patrika Sanchaya", url: "http://patrike.sanchaya.net" }
+    - { name: "Ninasam Archive", url: "https://sanchifoundation.org/ninasam-archive/" }
+    - { name: "Knowledge Series", url: "https://sanchifoundation.org/project/knowledge-series/" }
+    - { name: "github.com/sanchaya", url: "https://github.com/sanchaya" }
+    - { name: "Fonts Repo", url: "https://github.com/sanchaya/fonts" }

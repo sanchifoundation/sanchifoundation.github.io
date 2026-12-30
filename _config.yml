@@ -1,0 +1,30 @@
+title: Sanchi Foundation
+tagline: Archiving for the future
+description: Free recordings of Karnataka's theatre, Yakshagana, Talamaddale, music and talks, documented by Sanchi Foundation since 2014.
+url: https://sanchi-foundation.github.io
+lang: en
+email: info@sanchifoundation.org
+phone: "+91 9902026518"
+youtube: https://www.youtube.com/c/SanchiFoundationOnline/
+facebook: https://facebook.com/sanchifoundation
+x_url: https://twitter.com/sanchispeak
+razorpay_sanchi: pl_FWuN2M0KxO21fD
+razorpay_sanchaya: pl_KqypzCAy8ulmcV
+
+plugins: [jekyll-sitemap, jekyll-feed, jekyll-seo-tag]
+logo: /assets/img/sanchi-logo.png
+twitter: { username: sanchispeak }
+feed: { collections: [recordings] }
+
+collections:
+  recordings: { output: true }
+  projects: { output: true, sort_by: date }
+  reports: { output: true, sort_by: order }
+
+defaults:
+  - { scope: { path: "", type: recordings }, values: { layout: recording, listed: true } }
+  - { scope: { path: "", type: projects }, values: { layout: project } }
+  - { scope: { path: "", type: reports }, values: { layout: report } }
+  - { scope: { path: "", type: pages }, values: { layout: page } }
+
+exclude: [README.md, scripts]

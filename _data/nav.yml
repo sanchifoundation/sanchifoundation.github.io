@@ -1,0 +1,6 @@
+- { label: Watch, url: /video/ }
+- { label: Listen, url: /audio/ }
+- { label: Projects, url: /projects/ }
+- { label: Sanchaya, url: /sanchaya/ }
+- { label: Reports, url: /reports/ }
+- { label: About, url: /about-sanchi/ }

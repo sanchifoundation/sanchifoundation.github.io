@@ -1,0 +1,12 @@
+---
+title: Page not found
+permalink: /404.html
+sitemap: false
+---
+<p>That address is not on this site. Search the archive, or start from the <a href="/">home page</a>.</p>
+<form action="/video/" role="search"><label for="q">Search recordings</label> <input id="q" name="q" type="search"> <button class="btn">Search</button></form>
+<script>
+// Old WordPress category and tag addresses become library searches
+const m = decodeURI(location.pathname).match(/\/(?:category|tag|project_category)\/(?:.*\/)?([^\/]+)\/?$/);
+if (m) location.replace('/video/?q=' + encodeURIComponent(m[1].replace(/-/g, ' ')));
+</script>
