@@ -74,9 +74,9 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
 .proj img{width:100%;aspect-ratio:21/9;object-fit:cover;display:block;margin-bottom:.4rem}
 .proj a:hover{color:var(--red);text-decoration:underline}
 .sanchaya{background:var(--haldi);padding-block:2rem}
-.sanchaya a{color:var(--deep);font-weight:600}.sanchaya .logo{justify-self:center}
+.sanchaya a{color:var(--deep);font-weight:600}.sanchaya .logo{justify-self:center;width:20rem}
 .give{align-items:start}
-.partners img{height:3rem;width:auto;margin-right:2.5rem;vertical-align:middle;max-width:14rem;object-fit:contain}
+.partners img{height:3rem;width:auto;margin-right:2.5rem;vertical-align:middle;max-width:14rem;object-fit:contain}.partners img[alt="Kannada Pustaka"]{background:var(--ink);padding:.4rem}
 
 .prose{max-width:44rem;margin-inline:auto;padding:3rem 1.25rem}
 .prose img{display:block;margin:1.5rem 0}
@@ -137,7 +137,7 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
   .menu{display:block}
   .top{flex-wrap:wrap}.top nav{display:none;width:100%;flex-direction:column;align-items:start;gap:.3rem}.top nav.open{display:flex}
   .two,.foot{grid-template-columns:1fr}.listen .wrap{padding-left:0}.listen .two>div{padding:1.5rem 1.25rem 0}.listen img{height:14rem}
-  .face{height:17rem;top:0}.face.l{left:-3.5rem}.face.r{right:-3.5rem}.hero .inner{padding-top:16rem}.hero::after{inset:9rem 0 auto;height:8rem}
+  .face{height:17rem;top:0}.face.l{left:-3.5rem}.face.r{right:-.5rem}.hero .inner{padding-top:16rem}.hero::after{inset:9rem 0 auto;height:8rem}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:break-word;gap:1.4rem .9rem}.proj{grid-template-columns:1fr}
   .ylist li,.people li{grid-template-columns:1fr;gap:.3rem}#dock{flex-direction:column;align-items:start;gap:.5rem}#dock iframe{width:200px;height:200px}body.docked{padding-bottom:21rem}
 }
