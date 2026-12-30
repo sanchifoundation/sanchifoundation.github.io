@@ -76,7 +76,7 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
 .sanchaya{background:var(--haldi);padding-block:2rem}
 .sanchaya a{color:var(--deep);font-weight:600}.sanchaya .logo{justify-self:center;width:20rem}
 .give{align-items:start}
-.partners img{height:3rem;width:auto;margin-right:2.5rem;vertical-align:middle;max-width:14rem;object-fit:contain}.partners img[alt="Kannada Pustaka"]{background:var(--ink);padding:.4rem}
+.partners img{height:3rem;width:auto;margin-right:2.5rem;vertical-align:middle;max-width:14rem;object-fit:contain}
 
 .prose{max-width:44rem;margin-inline:auto;padding:3rem 1.25rem}
 .prose img{display:block;margin:1.5rem 0}
