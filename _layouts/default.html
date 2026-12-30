@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#151011" media="(prefers-color-scheme:dark)">
 {% seo %}
 {% feed_meta %}
 <link rel="icon" href="{{ '/assets/img/sanchi-logo.png' | relative_url }}">
@@ -12,14 +14,14 @@
 <body class="{{ page.body_class }}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/sanchi-full-logo.png' | relative_url }}" alt="Sanchi Foundation: Archiving for future" width="152" height="60"></a>
+  <a class="brand" href="{{ '/' | relative_url }}"><picture><source media="(prefers-color-scheme:dark)" srcset="{{ '/assets/img/sanchi-full-logo-dark.png' | relative_url }}"><img src="{{ '/assets/img/sanchi-full-logo.png' | relative_url }}" alt="Sanchi Foundation: Archiving for future" width="152" height="60"></picture></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Main">
     {% for n in site.data.nav %}<a href="{{ n.url | relative_url }}"{% if page.url == n.url %} aria-current="page"{% endif %}>{{ n.label }}</a>
     {% endfor %}<a class="btn" href="{{ '/support-us/' | relative_url }}">Donate</a>
   </nav>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 {{ content }}
 </main>
 <footer class="foot">

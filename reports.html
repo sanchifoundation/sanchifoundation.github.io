@@ -4,4 +4,4 @@ permalink: /reports/
 description: What Sanchi Foundation documented each year, from 2014 onwards.
 ---
 <p>Sanchi Foundation began in 2014. The 2022–2025 report was published by Sanchi Foundation and Sanchaya. Earlier years are compiled here from dated public sources, with the gaps shown. Upcoming years have a page ready to fill in.</p>
-<ul class="ylist">{% assign rs = site.reports | reverse %}{% for r in rs %}<li><a href="{{ r.url }}">{{ r.short }}</a><div><p>{{ r.summary }}</p><p class="note">{{ site.data.report_status[r.status] }}</p></div></li>{% endfor %}</ul>
+<ul role="list" class="ylist">{% assign rs = site.reports | reverse %}{% for r in rs %}<li><a href="{{ r.url }}">{{ r.short }}</a><div><p>{{ r.summary }}</p><p class="note">{{ site.data.report_status[r.status] }}</p></div></li>{% endfor %}</ul>

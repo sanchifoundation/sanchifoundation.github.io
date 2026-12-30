@@ -14,7 +14,7 @@ description: Search and filter every Sanchi Foundation recording by art form, se
 </form>
 <p class="note">Years are the year of the event or production, where the recording’s notes give one.</p>
 <p id="count" role="status">{{ all.size }} recordings</p>
-<ul class="cards" id="lib" data-index="{{ '/search.json' | relative_url }}">{% assign rs = site.recordings | where: "listed", true | sort: "date" | reverse %}{% for r in rs %}{% include card.html r=r %}
+<ul role="list" class="cards" id="lib" data-index="{{ '/search.json' | relative_url }}">{% assign rs = site.recordings | where: "listed", true | sort: "date" | reverse %}{% for r in rs %}{% include card.html r=r %}
 {% endfor %}</ul>
 <p id="none" hidden>No recordings match. Try fewer words, or the other script: many titles are in both English and Kannada.</p>
 </div>

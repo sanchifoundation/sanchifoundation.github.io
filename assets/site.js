@@ -2,6 +2,7 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const menu = $('.menu');
   menu.onclick = () => menu.setAttribute('aria-expanded', $('#nav').classList.toggle('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#nav.open')) { menu.click(); menu.focus(); } });
 
   // Videos load from YouTube only after a click
   $$('.yt').forEach(d => {

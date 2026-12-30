@@ -3,4 +3,4 @@ title: Projects
 layout: default
 permalink: /projects/
 ---
-<div class="wrap lib"><h1>Projects</h1><ul class="proj">{% assign ps = site.projects | reverse %}{% for p in ps %}<li><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="" loading="lazy"><span>{{ p.title }}</span></a>{{ p.group }}, {{ p.date | date: "%Y" }}</li>{% endfor %}</ul></div>
+<div class="wrap lib"><h1>Projects</h1><ul role="list" class="proj">{% assign ps = site.projects | reverse %}{% for p in ps %}<li><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="" loading="lazy"><span>{{ p.title }}</span></a>{{ p.group }}, {{ p.date | date: "%Y" }}</li>{% endfor %}</ul></div>

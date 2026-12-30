@@ -10,7 +10,7 @@ description: Theatre songs, concerts, Talamaddale and lectures from the Sanchi F
 <div class="tabs">{% for k in kinds %}<a href="#{{ k | slugify }}">{{ k }}</a>{% endfor %}</div>
 {% for k in kinds %}{% assign rs = site.recordings | where: "listed", true | where: "form", k | sort: "title" %}
 <section id="{{ k | slugify }}" class="tracks"><h2>{{ k }}</h2><button class="btn playall">Play all {{ rs.size }}</button>
-<ol>{% for r in rs %}<li><button data-id="{{ r.youtube }}"><b>{{ r.title | escape }}</b>{% if r.title_kn %} <span lang="kn">{{ r.title_kn | escape }}</span>{% endif %}</button><a href="{{ r.url | relative_url }}">Details</a></li>
+<ol role="list">{% for r in rs %}<li><button data-id="{{ r.youtube }}"><b>{{ r.title | escape }}</b>{% if r.title_kn %} <span lang="kn">{{ r.title_kn | escape }}</span>{% endif %}</button><a href="{{ r.url | relative_url }}" aria-label="Details: {{ r.title | escape }}">Details</a></li>
 {% endfor %}</ol></section>{% endfor %}
 <div id="dock" hidden><div id="player"></div><div><p id="now" role="status"></p><p><button id="prev">Previous</button> <button id="next">Next</button> <button id="stop">Stop</button></p></div></div>
 </div>

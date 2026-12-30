@@ -8,5 +8,5 @@ layout: default
 {{ content }}
 <aside class="ask"><p>Sanchi Foundation's documentation is paid for by public contributions, and all donors receive a receipt. Donations are recognised under section 80G.</p><p><a class="btn" href="{{ '/support-us/' | relative_url }}">Donate</a></p></aside>
 </div>
-{% if page.series %}{% assign rel = site.recordings | where: "listed", true | where: "series", page.series | sort: "date" %}<section class="wrap"><h2>Recordings</h2><ul class="cards">{% for r in rel %}{% include card.html r=r %}{% endfor %}</ul></section>{% endif %}
+{% if page.series %}{% assign rel = site.recordings | where: "listed", true | where: "series", page.series | sort: "date" %}<section class="wrap"><h2>Recordings</h2><ul role="list" class="cards">{% for r in rel %}{% include card.html r=r %}{% endfor %}</ul></section>{% endif %}
 </article>
