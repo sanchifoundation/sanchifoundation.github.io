@@ -38,13 +38,13 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
 .more a{display:inline-block;padding:.5em 0;font-weight:600}
 .btn:hover{background:var(--deep);color:#fff}
 
-.top{display:flex;align-items:center;gap:1rem;padding:.5rem 1.25rem;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:1rem;padding:.8rem max(1.25rem,50% - 37.75rem);position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
 .brand img{display:block;height:60px;width:auto}
 .top nav{display:flex;flex-wrap:wrap;flex:0 1 auto;min-width:0;gap:1.6rem;align-items:center;margin-left:auto;font-weight:500}
 .top nav a:not(.btn){color:var(--ink);text-decoration:none;padding:.4em 0}
 .top nav a:not(.btn):hover,.top nav a[aria-current]{color:var(--link);box-shadow:inset 0 -3px var(--link)}
 .share{order:1;flex:none;display:grid;place-items:center;width:2.75rem;height:2.75rem;padding:0;border:0;border-radius:50%;background:none;color:var(--link)}.share:hover{background:var(--tint)}
-#share{position:fixed;inset:5.25rem 1.25rem auto auto;margin:0;padding:.5rem;width:13rem;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:.9rem;box-shadow:0 .5rem 2rem #0003}
+#share{position:fixed;inset:5.85rem max(1.25rem,50vw - 37.75rem) auto auto;margin:0;padding:.5rem;width:13rem;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:.9rem;box-shadow:0 .5rem 2rem #0003}
 #share a,#copy{display:block;box-sizing:border-box;width:100%;padding:.7em 1em .6em;border:0;border-radius:.5rem;background:none;color:var(--ink);font:500 1.05rem/1.3 Anek,sans-serif;text-align:left;text-decoration:none}#share :is(a,button):hover{background:var(--tint)}
 @supports not selector(:popover-open){#share,.share{display:none}}
 .menu{display:none;margin-left:auto;background:none;border:2px solid var(--link);color:var(--link);border-radius:2rem;min-height:2.75rem;padding:.5em 1.1em .42em}
@@ -177,7 +177,7 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
 }
 @media (max-width:50rem){
   .menu{display:block;margin-left:0}.share{order:0;margin-left:auto}
-  .top{flex-wrap:wrap}.top nav{display:none;width:100%;flex-direction:column;align-items:start;gap:.3rem}.top nav.open{display:flex;max-height:calc(100dvh - 6rem);overflow:auto}.top nav a:not(.btn){width:100%;padding:.6em 0}
+  .top{flex-wrap:wrap;padding-block:.5rem}#share{top:5.25rem}.top nav{display:none;width:100%;flex-direction:column;align-items:start;gap:.3rem}.top nav.open{display:flex;max-height:calc(100dvh - 6rem);overflow:auto}.top nav a:not(.btn){width:100%;padding:.6em 0}
   .two{grid-template-columns:minmax(0,1fr)}
   .foot{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:1.25rem;padding-block:2rem}.foot>div,.foot nav:last-of-type{grid-column:1/-1}
   .foot nav:last-of-type{display:flex;flex-wrap:wrap;gap:0 1.5rem;align-items:center}.foot nav:last-of-type strong{width:100%}
