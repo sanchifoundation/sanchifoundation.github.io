@@ -4,23 +4,23 @@ layout: default
 <article class="rec">
 <div class="stage"><div class="yt" data-id="{{ page.youtube }}" data-title="{{ page.title | escape }}"></div></div>
 <div class="prose">
-<h1>{{ page.title }}{% if page.title_kn %} <span class="k" lang="kn">{{ page.title_kn }}</span>{% endif %}</h1>
+<h1>{% if page.title_kn %}<span class="kn">{{ page.title_kn }} <span class="k" lang="en">{{ page.title }}</span></span><span class="en">{{ page.title }} <span class="k" lang="kn">{{ page.title_kn }}</span></span>{% else %}{{ page.title }}{% endif %}</h1>
 <ul role="list" class="facts">
-{% if page.form %}<li><a href="{{ '/video/' | relative_url }}?form={{ page.form | url_encode }}">{{ page.form }}</a></li>{% endif %}
-{% if page.series %}<li><a href="{{ '/video/' | relative_url }}?series={{ page.series | url_encode }}">{{ page.series }}</a></li>{% endif %}
+{% assign fk = site.data.forms | where: "name", page.form | first %}{% if page.form %}<li><a href="{{ '/video/' | relative_url }}?form={{ page.form | url_encode }}"><span class="kn">{{ fk.kn | default: page.form }}</span><span class="en">{{ page.form }}</span></a></li>{% endif %}
+{% if page.series %}<li><a href="{{ '/video/' | relative_url }}?series={{ page.series | url_encode }}"><span class="kn">{{ site.data.names[page.series] | default: page.series }}</span><span class="en">{{ page.series }}</span></a></li>{% endif %}
 {% if page.year %}<li><a href="{{ '/video/' | relative_url }}?year={{ page.year }}">{{ page.year }}</a></li>{% endif %}
-<li><a href="https://www.youtube.com/watch?v={{ page.youtube }}">Open on YouTube</a></li>
+<li><a href="https://www.youtube.com/watch?v={{ page.youtube }}"><span class="kn">ಯೂಟ್ಯೂಬ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ</span><span class="en">Open on YouTube</span></a></li>
 </ul>
 {{ content }}
-{% if page.topics.size > 0 %}<p class="topics">Filed under {{ page.topics | join: ", " }}</p>{% endif %}
-<details class="cite"><summary>Cite or reuse this recording</summary>
+{% if page.topics.size > 0 %}<p class="topics"><span class="kn">ವಿಷಯಗಳು:</span><span class="en">Filed under</span> {{ page.topics | join: ", " }}</p>{% endif %}
+<details class="cite"><summary><span class="kn">ಈ ದಾಖಲೆಯನ್ನು ಉಲ್ಲೇಖಿಸಿ ಅಥವಾ ಬಳಸಿ</span><span class="en">Cite or reuse this recording</span></summary>
 <p>{{ page.title | escape }}{% if page.title_kn %} ({{ page.title_kn }}){% endif %}{% if page.year %}, {{ page.year }}{% endif %}. Sanchi Foundation. https://youtu.be/{{ page.youtube }}</p>
-<p>Shared under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a> unless the recording says otherwise.</p></details>
-<p class="more"><a href="mailto:{{ site.email }}?subject={{ page.title | prepend: 'Correction: ' | uri_escape }}">Correct or add to these details</a></p>
-{% include ask.html text="Recordings like this are free for everyone to watch, share and teach with. Public contributions pay for making them." %}
+<p><span class="kn">ಬೇರೆ ಸೂಚನೆ ಇಲ್ಲದಿದ್ದರೆ, ಈ ದಾಖಲೆಯು <a href="https://creativecommons.org/licenses/by/4.0/">ಕ್ರಿಯೇಟಿವ್ ಕಾಮನ್ಸ್ ಆಟ್ರಿಬ್ಯೂಷನ್ 4.0</a> ಪರವಾನಗಿಯಲ್ಲಿದೆ.</span><span class="en">Shared under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a> unless the recording says otherwise.</span></p></details>
+<p class="more"><a href="mailto:{{ site.email }}?subject={{ page.title | prepend: 'Correction: ' | uri_escape }}"><span class="kn">ಈ ವಿವರಗಳನ್ನು ತಿದ್ದಿ ಅಥವಾ ಸೇರಿಸಿ</span><span class="en">Correct or add to these details</span></a></p>
+{% include ask.html kn="ಇಂಥ ದಾಖಲೆಗಳನ್ನು ಎಲ್ಲರೂ ಉಚಿತವಾಗಿ ನೋಡಬಹುದು, ಹಂಚಿಕೊಳ್ಳಬಹುದು, ಪಾಠಕ್ಕೆ ಬಳಸಬಹುದು. ಇವುಗಳನ್ನು ಸಿದ್ಧಪಡಿಸುವ ವೆಚ್ಚ ಭರಿಸುವುದು ಸಾರ್ವಜನಿಕರ ದೇಣಿಗೆ." text="Recordings like this are free for everyone to watch, share and teach with. Public contributions pay for making them." %}
 </div>
-{% if page.series %}{% assign rel = site.recordings | where: "listed", true | where: "series", page.series %}{% assign relname = page.series %}{% else %}{% assign rel = site.recordings | where: "listed", true | where: "form", page.form %}{% assign relname = page.form %}{% endif %}
-{% if rel.size > 1 %}<section class="wrap"><h2>More from {{ relname | default: "the archive" }}</h2><ul role="list" class="cards">
+{% if page.series %}{% assign rel = site.recordings | where: "listed", true | where: "series", page.series %}{% assign relname = page.series %}{% assign relkn = site.data.names[page.series] | default: page.series %}{% else %}{% assign rel = site.recordings | where: "listed", true | where: "form", page.form %}{% assign relname = page.form %}{% assign relkn = fk.kn %}{% endif %}
+{% if rel.size > 1 %}<section class="wrap"><h2><span class="kn">ಇನ್ನಷ್ಟು: {{ relkn | default: "ಸಂಗ್ರಹದಿಂದ" }}</span><span class="en">More from {{ relname | default: "the archive" }}</span></h2><ul role="list" class="cards">
 {% assign n = 0 %}{% assign after = false %}{% for r in rel %}{% if r.url == page.url %}{% assign after = true %}{% elsif after and n < 4 %}{% assign n = n | plus: 1 %}{% include card.html r=r %}{% endif %}{% endfor %}{% if n < 4 %}{% for r in rel %}{% if n < 4 and r.url != page.url %}{% assign n = n | plus: 1 %}{% include card.html r=r %}{% else %}{% break %}{% endif %}{% endfor %}{% endif %}
 </ul></section>{% endif %}
 </article>

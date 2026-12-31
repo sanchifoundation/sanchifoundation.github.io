@@ -1,16 +1,17 @@
 ---
 layout: default
 title: Sanchi Radio
+title_kn: "ಸಂಚಿ ರೇಡಿಯೋ"
 permalink: /audio/
 share: /assets/img/share-radio.jpg?v=2
-description: Press play and listen. Theatre songs, music, Talamaddale and talks from the Sanchi Foundation archive, one after another.
+description: "ಪ್ಲೇ ಒತ್ತಿ, ಕೇಳುತ್ತಾ ಇರಿ. ಸಂಚಿ ಫೌಂಡೇಶನ್ ಸಂಗ್ರಹದ ರಂಗಸಂಗೀತ, ಸಂಗೀತ, ತಾಳಮದ್ದಲೆ ಮತ್ತು ಉಪನ್ಯಾಸಗಳು, ಒಂದಾದ ಮೇಲೊಂದು."
 ---
-{% assign kinds = "Theatre songs,Music,Talamaddale,Talks" %}<div class="wrap lib"><h1>Sanchi Radio</h1>
-{% include player.html mode="radio" name="Sanchi Radio" kinds=kinds %}
-{% include ask.html text="Everything on Sanchi Radio is free to hear. Public contributions pay for making the recordings." %}
-<h2>Or pick something yourself</h2>
-{% assign ks = kinds | split: "," %}{% for k in ks %}{% assign rs = site.recordings | where: "listed", true | where: "form", k | sort: "title" %}
-<details id="{{ k | slugify }}" class="tracks"><summary>{{ k }}, {{ rs.size }} recordings</summary>
-<ol role="list">{% for r in rs %}<li><button data-id="{{ r.youtube }}"><b>{{ r.title | escape }}</b>{% if r.title_kn %} <span lang="kn">{{ r.title_kn | escape }}</span>{% endif %}</button><a href="{{ r.url | relative_url }}" aria-label="Details: {{ r.title | escape }}">Details</a></li>
+{% assign kinds = "Theatre songs,Music,Talamaddale,Talks" %}<div class="wrap lib"><h1><span class="kn">ಸಂಚಿ ರೇಡಿಯೋ</span><span class="en">Sanchi Radio</span></h1>
+{% include player.html mode="radio" name="Sanchi Radio" kn="ಸಂಚಿ ರೇಡಿಯೋ" kinds=kinds %}
+{% include ask.html kn="ಸಂಚಿ ರೇಡಿಯೋದಲ್ಲಿ ಎಲ್ಲವನ್ನೂ ಉಚಿತವಾಗಿ ಕೇಳಬಹುದು. ದಾಖಲೀಕರಣದ ವೆಚ್ಚ ಭರಿಸುವುದು ಸಾರ್ವಜನಿಕರ ದೇಣಿಗೆ." text="Everything on Sanchi Radio is free to hear. Public contributions pay for making the recordings." %}
+<h2><span class="kn">ಅಥವಾ ನೀವೇ ಆರಿಸಿಕೊಳ್ಳಿ</span><span class="en">Or pick something yourself</span></h2>
+{% assign ks = kinds | split: "," %}{% for k in ks %}{% assign rs = site.recordings | where: "listed", true | where: "form", k | sort: "title" %}{% assign fk = site.data.forms | where: "name", k | first %}
+<details id="{{ k | slugify }}" class="tracks"><summary><span class="kn">{{ fk.kn }}, {{ rs.size }} ದಾಖಲೆಗಳು</span><span class="en">{{ k }}, {{ rs.size }} recordings</span></summary>
+<ol role="list">{% for r in rs %}<li><button data-id="{{ r.youtube }}"><b>{{ r.title | escape }}</b>{% if r.title_kn %}<span class="k" lang="kn">{{ r.title_kn | escape }}</span>{% endif %}</button><a href="{{ r.url | relative_url }}" aria-label="ವಿವರ: {{ r.title_kn | default: r.title | escape }} · Details: {{ r.title | escape }}"><span class="kn">ವಿವರ</span><span class="en">Details</span></a></li>
 {% endfor %}</ol></details>{% endfor %}
 </div>

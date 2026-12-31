@@ -1,20 +1,21 @@
 ---
 layout: default
 title: Watch
+title_kn: "ವೀಕ್ಷಿಸಿ"
 permalink: /video/
-description: Search and filter every Sanchi Foundation recording by art form, series and year.
+description: "ಸಂಚಿ ಫೌಂಡೇಶನ್‌ನ ಎಲ್ಲ ದಾಖಲೆಗಳನ್ನು ಕಲಾಪ್ರಕಾರ, ಸರಣಿ ಮತ್ತು ವರ್ಷದ ಪ್ರಕಾರ ಹುಡುಕಿ."
 ---
-{% assign all = site.recordings | where: "listed", true %}<div class="wrap lib"><h1>Watch</h1>
+{% assign all = site.recordings | where: "listed", true %}<div class="wrap lib"><h1><span class="kn">ವೀಕ್ಷಿಸಿ</span><span class="en">Watch</span></h1>
 <form id="filters" role="search">
-  <p class="grow"><label for="q">Search in English or Kannada</label><input id="q" name="q" type="search" placeholder="Title, artist, writer, director"></p>
-  <p><label for="form">Art form</label><select id="form" name="form"><option value="">All</option>{% for f in site.data.forms %}<option>{{ f.name }}</option>{% endfor %}</select></p>
-  <p><label for="series">Series</label><select id="series" name="series"><option value="">All</option>{% assign gs = site.recordings | where: "listed", true | group_by: "series" | sort: "name" %}{% for g in gs %}{% if g.name != "" %}<option>{{ g.name }}</option>{% endif %}{% endfor %}</select></p>
-  <p><label for="year">Year</label><select id="year" name="year"><option value="">All</option>{% assign gy = site.recordings | where: "listed", true | group_by: "year" | sort: "name" | reverse %}{% for g in gy %}{% if g.name != "" %}<option>{{ g.name }}</option>{% endif %}{% endfor %}</select></p>
-  <p><button type="reset">Clear</button></p>
+  <p class="grow"><label for="q"><span class="kn">ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷಿನಲ್ಲಿ ಹುಡುಕಿ</span><span class="en">Search in English or Kannada</span></label><input id="q" name="q" type="search" placeholder="ಶೀರ್ಷಿಕೆ, ಕಲಾವಿದರು, ಲೇಖಕರು, ನಿರ್ದೇಶಕರು · Title, artist, writer, director"></p>
+  <p><label for="form"><span class="kn">ಕಲಾಪ್ರಕಾರ</span><span class="en">Art form</span></label><select id="form" name="form"><option value="">ಎಲ್ಲ · All</option>{% for f in site.data.forms %}<option value="{{ f.name }}">{{ f.kn }} · {{ f.name }}</option>{% endfor %}</select></p>
+  <p><label for="series"><span class="kn">ಸರಣಿ</span><span class="en">Series</span></label><select id="series" name="series"><option value="">ಎಲ್ಲ · All</option>{% assign gs = site.recordings | where: "listed", true | group_by: "series" | sort: "name" %}{% for g in gs %}{% if g.name != "" %}<option>{{ g.name }}</option>{% endif %}{% endfor %}</select></p>
+  <p><label for="year"><span class="kn">ವರ್ಷ</span><span class="en">Year</span></label><select id="year" name="year"><option value="">ಎಲ್ಲ · All</option>{% assign gy = site.recordings | where: "listed", true | group_by: "year" | sort: "name" | reverse %}{% for g in gy %}{% if g.name != "" %}<option>{{ g.name }}</option>{% endif %}{% endfor %}</select></p>
+  <p><button type="reset"><span class="kn">ಅಳಿಸಿ</span><span class="en">Clear</span></button></p>
 </form>
-<p class="note">Years are the year of the event or production, where the recording’s notes give one.</p>
-<p id="count" role="status">{{ all.size }} recordings</p>
+<p class="note"><span class="kn">ವರ್ಷವೆಂದರೆ ಕಾರ್ಯಕ್ರಮ ಅಥವಾ ಪ್ರಯೋಗ ನಡೆದ ವರ್ಷ, ದಾಖಲೆಯ ವಿವರದಲ್ಲಿ ಅದು ಇದ್ದರೆ.</span><span class="en">Years are the year of the event or production, where the recording’s notes give one.</span></p>
+<p id="count" role="status"><span class="kn">{{ all.size }} ದಾಖಲೆಗಳು</span><span class="en">{{ all.size }} recordings</span></p>
 <ul role="list" class="cards" id="lib" data-index="{{ '/search.json' | relative_url }}">{% assign rs = site.recordings | where: "listed", true | sort: "date" | reverse %}{% for r in rs %}{% include card.html r=r %}
 {% endfor %}</ul>
-<p id="none" hidden>No recordings match. Try fewer words, or the other script: many titles are in both English and Kannada.</p>
+<p id="none" hidden><span class="kn">ಯಾವ ದಾಖಲೆಯೂ ಸಿಗಲಿಲ್ಲ. ಕಡಿಮೆ ಪದಗಳನ್ನು ಬಳಸಿ, ಅಥವಾ ಇನ್ನೊಂದು ಲಿಪಿಯಲ್ಲಿ ಹುಡುಕಿ: ಹಲವು ಶೀರ್ಷಿಕೆಗಳು ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಎರಡರಲ್ಲೂ ಇವೆ.</span><span class="en">No recordings match. Try fewer words, or the other script: many titles are in both English and Kannada.</span></p>
 </div>

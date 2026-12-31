@@ -1,6 +1,6 @@
-published: Published report
-part: Taken from the published 2022–2025 report.
-compiled: Compiled from public sources. Not an audited annual report.
-due: Year complete. Report to be written.
-current: Year in progress.
-planned: Upcoming year.
+published: { kn: "ಪ್ರಕಟಿತ ವರದಿ", en: "Published report" }
+part: { kn: "ಪ್ರಕಟಿತ 2022–2025ರ ವರದಿಯಿಂದ ಆಯ್ದದ್ದು.", en: "Taken from the published 2022–2025 report." }
+compiled: { kn: "ಸಾರ್ವಜನಿಕ ಆಕರಗಳಿಂದ ಸಂಗ್ರಹಿಸಿದ್ದು. ಇದು ಲೆಕ್ಕಪರಿಶೋಧಿತ ವಾರ್ಷಿಕ ವರದಿಯಲ್ಲ.", en: "Compiled from public sources. Not an audited annual report." }
+due: { kn: "ವರ್ಷ ಮುಗಿದಿದೆ. ವರದಿ ಬರೆಯಬೇಕಿದೆ.", en: "Year complete. Report to be written." }
+current: { kn: "ನಡೆಯುತ್ತಿರುವ ವರ್ಷ.", en: "Year in progress." }
+planned: { kn: "ಮುಂದಿನ ವರ್ಷ.", en: "Upcoming year." }

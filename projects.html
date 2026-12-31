@@ -1,6 +1,8 @@
 ---
 title: Projects
+title_kn: "ಯೋಜನೆಗಳು"
 layout: default
 permalink: /projects/
+description: "ಸಂಚಿ ಫೌಂಡೇಶನ್‌ನ ದಾಖಲೀಕರಣ ಯೋಜನೆಗಳು: ನಾಟಕ, ಯಕ್ಷಗಾನ, ರಂಗಸಂಗೀತ, ಜ್ಞಾನಸರಣಿ ಮತ್ತು ತರಬೇತಿ."
 ---
-<div class="wrap lib"><h1>Projects</h1><ul role="list" class="proj">{% assign ps = site.projects | reverse %}{% for p in ps %}<li><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="" loading="lazy"><span>{{ p.title }}</span></a>{{ p.group }}, {{ p.date | date: "%Y" }}</li>{% endfor %}</ul></div>
+<div class="wrap lib"><h1><span class="kn">ಯೋಜನೆಗಳು</span><span class="en">Projects</span></h1><ul role="list" class="proj">{% assign ps = site.projects | reverse %}{% for p in ps %}<li><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="" loading="lazy"><span class="kn">{{ p.title_kn | default: p.title }}</span><span class="en">{{ p.title }}</span></a><span class="kn">{{ site.data.names[p.group] | default: p.group }}</span><span class="en">{{ p.group }}</span>, {{ p.date | date: "%Y" }}</li>{% endfor %}</ul></div>
