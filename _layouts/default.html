@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#151011" media="(prefers-color-scheme:dark)">
-{% seo %}
+{% capture seo %}{% seo %}{% endcapture %}{% if page.image %}{{ seo }}{% else %}{% comment %} Picture shown when a link is shared: the video's own, or a site card {% endcomment %}{% capture pic %}{% if page.youtube %}https://i.ytimg.com/vi/{{ page.youtube }}/hqdefault.jpg{% else %}{{ page.share | default: '/assets/img/share.jpg' | absolute_url }}{% endif %}{% endcapture %}{% capture card %}<meta property="og:image" content="{{ pic }}">
+{% unless page.youtube %}<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{% endunless %}<meta property="og:image:alt" content="{{ page.title | default: 'Sanchi Foundation, archiving for the future' | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ pic }}">{% endcapture %}{{ seo | replace: '<meta name="twitter:card" content="summary" />', card }}{% endif %}
 {% feed_meta %}
 <link rel="icon" href="{{ '/assets/img/sanchi-logo.png' | relative_url }}">
 <link rel="preload" href="{{ '/assets/fonts/anek-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
