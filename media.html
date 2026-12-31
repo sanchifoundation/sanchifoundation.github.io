@@ -1,0 +1,17 @@
+---
+title: Media coverage and awards
+title_kn: "ಮಾಧ್ಯಮಗಳಲ್ಲಿ ಸಂಚಿ ಮತ್ತು ಪ್ರಶಸ್ತಿಗಳು"
+permalink: /media/
+description: "ಸಂಚಿ ಫೌಂಡೇಶನ್ ಮತ್ತು ಸಂಚಯದ ಬಗ್ಗೆ ಪತ್ರಿಕೆಗಳು ಬರೆದದ್ದು, ಮತ್ತು ನಮ್ಮ ತಂಡದವರಿಗೆ ಸಂದ ಗೌರವಗಳು."
+---
+{% assign months = "ಜನವರಿ,ಫೆಬ್ರವರಿ,ಮಾರ್ಚ್,ಏಪ್ರಿಲ್,ಮೇ,ಜೂನ್,ಜುಲೈ,ಆಗಸ್ಟ್,ಸೆಪ್ಟೆಂಬರ್,ಅಕ್ಟೋಬರ್,ನವೆಂಬರ್,ಡಿಸೆಂಬರ್" | split: "," %}
+<p class="lead"><span class="kn">ಸಂಚಿ ಫೌಂಡೇಶನ್ ಮತ್ತು ಅದು ಬೆಂಬಲಿಸುವ ಸಂಚಯದ ಬಗ್ಗೆ ಪತ್ರಿಕೆಗಳು ಬರೆದದ್ದು, ಮತ್ತು <a href="#awards">ನಮ್ಮ ತಂಡದವರಿಗೆ ಸಂದ ಗೌರವಗಳು</a>.</span><span class="en">What the press has written about Sanchi Foundation and about Sanchaya, which it supports, and <a href="#awards">honours received by members of our team</a>.</span></p>
+{% assign groups = "sanchi,sanchaya" | split: "," %}{% for g in groups %}{% assign items = site.data.coverage | where: "about", g %}
+{% if g == "sanchi" %}<h2><span class="kn">ಸಂಚಿ ಫೌಂಡೇಶನ್ ಬಗ್ಗೆ</span><span class="en">About Sanchi Foundation</span></h2>{% else %}<h2><span class="kn">ಸಂಚಯ ಮತ್ತು ಪುಸ್ತಕಗಳ ಡಿಜಿಟಲೀಕರಣದ ಬಗ್ಗೆ</span><span class="en">About Sanchaya and book digitisation</span></h2>
+<p><span class="kn"><a href="/sanchaya/">ಸಂಚಯ</a> ಮತ್ತು ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ ಸಮುದಾಯದ ಕೆಲಸದ ಕುರಿತ ಬರಹಗಳು.</span><span class="en">Articles on the work of <a href="/sanchaya/">Sanchaya</a> and the Servants of Knowledge community.</span></p>{% endif %}
+<ul role="list" class="ylist">{% for a in items %}{% assign m = a.date | date: "%-m" | minus: 1 %}<li><p class="note"><span class="kn">{{ a.date | date: "%-d" }} {{ months[m] }} {{ a.date | date: "%Y" }}</span><span class="en">{{ a.date | date: "%-d %B %Y" }}</span></p><div><p><strong><span class="kn">{{ a.outlet_kn }}</span><span class="en">{{ a.outlet }}</span></strong></p><p><a href="{{ a.url }}" lang="{{ a.lang | default: 'en' }}">{{ a.title }}</a></p><p><span class="kn">{{ a.kn }}</span><span class="en">{{ a.en }}</span></p>{% if a.copy %}<p class="note"><span class="kn">ಸಂಚಯದ ಸಂಗ್ರಹದಲ್ಲಿರುವ ಪ್ರತಿ</span><span class="en">Copy in Sanchaya’s archive</span></p>{% endif %}</div></li>{% endfor %}</ul>
+{% endfor %}
+<h2 id="awards"><span class="kn">ಪ್ರಶಸ್ತಿ ಮತ್ತು ಗೌರವಗಳು</span><span class="en">Awards and recognition</span></h2>
+<p><span class="kn"><a href="/team/">ನಮ್ಮ ತಂಡದ</a> ಸದಸ್ಯರಿಗೆ ಅವರವರ ಕೆಲಸಕ್ಕಾಗಿ ಸಂದವು.</span><span class="en">Received by members of <a href="/team/">our team</a> for their own work.</span></p>
+<ul role="list" class="ylist">{% for a in site.data.awards %}<li><p class="note">{{ a.year }}</p><div><p><strong><span class="kn">{{ a.who_kn }}</span><span class="en">{{ a.who }}</span></strong></p><p><a href="{{ a.url }}"><span class="kn">{{ a.title_kn }}</span><span class="en">{{ a.title }}</span></a></p><p><span class="kn">{{ a.kn }}</span><span class="en">{{ a.en }}</span></p></div></li>{% endfor %}</ul>
+<p class="ask"><span class="kn">ನಮ್ಮ ಬಗ್ಗೆ ಪ್ರಕಟವಾದ ಬರಹ ಇಲ್ಲಿ ಇಲ್ಲವೇ? <a href="mailto:{{ site.email }}?subject=Media%20coverage">{{ site.email }}</a> ವಿಳಾಸಕ್ಕೆ ಕಳುಹಿಸಿ. ಪತ್ರಕರ್ತರು ಇದೇ ವಿಳಾಸಕ್ಕೆ ಬರೆಯಬಹುದು.</span><span class="en">Is an article about us missing? Send it to <a href="mailto:{{ site.email }}?subject=Media%20coverage">{{ site.email }}</a>. Journalists can write to the same address.</span></p>
