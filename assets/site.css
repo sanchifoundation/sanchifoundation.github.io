@@ -80,7 +80,9 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
 .listen h2,.sanchaya h2,.give h2{margin-top:.5em}
 .pair{display:flex;flex-wrap:wrap;gap:.75rem}
 .work{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin:2.5rem 0 0}
-.work dt{font-weight:700;font-size:1.25rem}.work dd{margin:.3em 0 0}
+.work dt{font-weight:700;font-size:1.25rem}
+.work svg{display:block;width:3.75rem;margin-bottom:.6rem;fill:none;stroke:var(--link);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.work .y{fill:var(--haldi);stroke:none}.work text{fill:#942d37;stroke:none;font:700 16px Anek,"Noto Sans Kannada",sans-serif;text-anchor:middle}.work dd{margin:.3em 0 0}
 .proj{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:1.4rem}
 .proj a{display:block;overflow-wrap:anywhere;text-decoration:none;color:var(--ink);font-weight:600}
 .proj img{width:100%;aspect-ratio:21/9;object-fit:cover;display:block;margin-bottom:.4rem;border-radius:.75rem}
@@ -176,7 +178,7 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
   .radio{grid-template:"screen" auto "panel" auto "dial" auto/minmax(0,1fr)}.panel{text-align:center;justify-items:center}.dial{justify-content:center}
   .ylist li,.people li{grid-template-columns:1fr;gap:.3rem}
 }
-@media (max-width:30rem){.forms{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr))}.work{grid-template-columns:1fr}}
+@media (max-width:30rem){.forms{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr))}.work{grid-template-columns:1fr}.work>div{position:relative;padding-left:5rem}.work svg{position:absolute;left:0;top:0}}
 @media (pointer:coarse){
   .foot>div a,.facts a,.portals a,.cite summary{display:inline-block;padding-block:.55em;min-width:2.75rem}.foot nav a{display:block;padding-block:.6em}.ylist li>a,.tracks li a{padding-block:.6em}
   .facts,.portals ul{gap:0 1.5rem}
@@ -187,3 +189,4 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
   .prose img,.proj img,.banner{filter:brightness(.9)}
 }
 @media print{.top,.foot,.stage,.help,#filters,.years{display:none}}
+@media (prefers-color-scheme:dark){.work .y{fill:#5f1a22}.work text{fill:#fae098}}
