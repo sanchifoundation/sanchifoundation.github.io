@@ -1,0 +1,19 @@
+---
+layout: default
+title: What your support keeps alive
+title_kn: "ನಿಮ್ಮ ಬೆಂಬಲದಿಂದ ಉಳಿಯುವ ಕೆಲಸ"
+permalink: /fund/
+description: "ನಿಮ್ಮ ದೇಣಿಗೆ ನೆರವಾಗುವ ಕೆಲಸಗಳು: ನೀನಾಸಮ್ ತಿರುಗಾಟ, ಯಕ್ಷಗಾನ, ಉಪಶೀರ್ಷಿಕೆ ಮತ್ತು ಸಂಚಯ."
+---
+<div class="wrap lib"><h1><span class="kn">{{ page.title_kn }}</span><span class="en">{{ page.title }}</span></h1>
+<p class="lead"><span class="kn">ದೇಣಿಗೆಗಳಿಂದ ನಡೆಯುವ ಕೆಲಸಗಳಲ್ಲಿ ನಾಲ್ಕು ಇಲ್ಲಿವೆ. ಇವುಗಳಿಂದ ರೂಪುಗೊಳ್ಳುವುದೆಲ್ಲ ಎಲ್ಲರಿಗೂ ಮುಕ್ತ.</span><span class="en">Here are four kinds of work that donations make possible. What comes out of them is free for everyone.</span></p>
+<div class="appeals">{% assign all = site.recordings | where: "listed", true %}{% for i in site.data.initiatives %}{% assign num = i.number | default: all.size %}{% if i.series %}{% assign rs = all | where: "series", i.series %}{% assign num = rs.size %}{% elsif i.form %}{% assign rs = all | where: "form", i.form %}{% assign num = rs.size %}{% endif %}
+<section id="{{ i.id }}"><img src="{{ i.image | relative_url }}" alt="" loading="lazy">
+<div><h2><span class="kn">{{ i.kn }}</span><span class="en">{{ i.en }}</span></h2>
+<p><span class="kn">{{ i.text_kn }}</span><span class="en">{{ i.text_en }}</span></p>
+<p class="proof"><b>{{ num }}</b> <span class="kn">{{ i.proof_kn }}</span><span class="en">{{ i.proof_en }}</span></p>
+<p><a class="btn" href="{{ '/support-us/' | relative_url }}#{{ i.pay }}"><span class="kn">ದೇಣಿಗೆ ನೀಡಿ<span class="vh">: {{ i.kn }}</span></span><span class="en">Donate<span class="vh">: {{ i.en }}</span></span></a></p></div></section>
+{% endfor %}</div>
+<p class="note"><span class="kn">ನೀನಾಸಮ್ ತಿರುಗಾಟ, ಯಕ್ಷಗಾನ ಮತ್ತು ಉಪಶೀರ್ಷಿಕೆಗೆ ಸಂಚಿಯ ಒಂದೇ ದೇಣಿಗೆ ಬಟನ್ ಇದೆ. ಅದರ ಮೂಲಕ ಬರುವ ದೇಣಿಗೆ ಸಂಚಿಯ ಎಲ್ಲ ಕೆಲಸಗಳಿಗೂ ನೆರವಾಗುತ್ತದೆ. ಒಂದೇ ಕೆಲಸಕ್ಕೆ ನೀಡಲು ಬಯಸಿದರೆ <a href="mailto:{{ site.email }}?subject=Donation">{{ site.email }}</a> ವಿಳಾಸಕ್ಕೆ ಬರೆಯಿರಿ. ಸಂಚಯಕ್ಕೆ ಪ್ರತ್ಯೇಕ ಬಟನ್ ಇದೆ.</span><span class="en">Ninasam Tirugata, Yakshagana and subtitles share Sanchi’s one donation button, and gifts made through it support all of Sanchi’s work. To give for one of them alone, write to <a href="mailto:{{ site.email }}?subject=Donation">{{ site.email }}</a>. Sanchaya has its own button.</span></p>
+<aside class="ask help"><div><h2><span class="kn">ಕಂಪನಿ ಅಥವಾ ಪ್ರತಿಷ್ಠಾನದ ಪರವಾಗಿ ನೀಡುತ್ತಿದ್ದೀರಾ?</span><span class="en">Giving as a company or foundation?</span></h2><p><span class="kn">ನೀವು ಬೆಂಬಲಿಸಬಹುದಾದ ದೊಡ್ಡ ಯೋಜನೆಗಳನ್ನು ನೋಡಿ.</span><span class="en">See the larger projects you could support.</span></p></div><p><a class="btn" href="{{ '/sponsors/' | relative_url }}"><span class="kn">ಪ್ರಾಯೋಜಕರಿಗಾಗಿ</span><span class="en">For sponsors</span></a></p></aside>
+</div>
