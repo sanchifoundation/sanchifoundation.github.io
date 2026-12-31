@@ -1,8 +1,9 @@
 ---
 title: Books
+title_kn: "ಪುಸ್ತಕಗಳು"
 permalink: /books/
-description: Digitised Kannada books and periodicals from Sanchaya and Servants of Knowledge.
+description: "ಸಂಚಯ ಮತ್ತು ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ ಡಿಜಿಟಲೀಕರಿಸಿದ ಕನ್ನಡ ಪುಸ್ತಕಗಳು ಮತ್ತು ನಿಯತಕಾಲಿಕೆಗಳು."
 ---
-<p>Experience the power of words through digitised books. Our books are searchable in the digital library run by Sanchaya, with scans from the Servants of Knowledge community held at the Internet Archive.</p>
-<p><a class="btn" href="https://digital.sanchaya.net/">Search the digital library</a></p>
-<section class="portals">{% for g in site.data.portals %}{% if g.group contains "Author" or g.group contains "Magazine" %}<h2>{{ g.group }}</h2><p>{{ g.about }}</p><ul>{% for l in g.links %}<li><a href="{{ l.url }}">{{ l.name }}</a></li>{% endfor %}</ul>{% endif %}{% endfor %}</section>
+<p><span class="kn">ಡಿಜಿಟಲ್ ಪುಸ್ತಕಗಳ ಮೂಲಕ ಪದಗಳ ಶಕ್ತಿಯನ್ನು ಅನುಭವಿಸಿ. ಸಂಚಯ ನಡೆಸುವ ಡಿಜಿಟಲ್ ಗ್ರಂಥಾಲಯದಲ್ಲಿ ನಮ್ಮ ಪುಸ್ತಕಗಳನ್ನು ಹುಡುಕಬಹುದು. ಸರ್ವೆಂಟ್ಸ್ ಆಫ್ ನಾಲೆಡ್ಜ್ ಸಮುದಾಯ ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ ಈ ಪುಸ್ತಕಗಳು ಇಂಟರ್ನೆಟ್ ಆರ್ಕೈವ್‌ನಲ್ಲಿವೆ.</span><span class="en">Experience the power of words through digitised books. Our books are searchable in the digital library run by Sanchaya, with scans from the Servants of Knowledge community held at the Internet Archive.</span></p>
+<p><a class="btn" href="https://digital.sanchaya.net/"><span class="kn">ಡಿಜಿಟಲ್ ಗ್ರಂಥಾಲಯದಲ್ಲಿ ಹುಡುಕಿ</span><span class="en">Search the digital library</span></a></p>
+<section class="portals">{% for g in site.data.portals %}{% if g.group contains "Author" or g.group contains "Magazine" %}<h2><span class="kn">{{ g.group_kn }}</span><span class="en">{{ g.group }}</span></h2><p><span class="kn">{{ g.about_kn }}</span><span class="en">{{ g.about }}</span></p><ul>{% for l in g.links %}<li><a href="{{ l.url }}"><span class="kn">{{ l.kn | default: l.name }}</span><span class="en">{{ l.name }}</span></a></li>{% endfor %}</ul>{% endif %}{% endfor %}</section>

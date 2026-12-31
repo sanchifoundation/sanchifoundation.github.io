@@ -4,9 +4,12 @@ layout: default
 <article>
 {% if page.image %}<img class="banner" src="{{ page.image | relative_url }}" alt="">{% endif %}
 <div class="prose">
-<h1>{{ page.title }}</h1>
+<h1><span class="kn">{{ page.title_kn | default: page.title }}</span><span class="en">{{ page.title }}</span></h1>
+<div class="kn"><p class="lead">{{ page.description }}</p><p class="note">ಪೂರ್ಣ ವಿವರಗಳು ಮತ್ತು ತಂಡದ ಹೆಸರುಗಳು ಮೂಲ ಪುಟದಲ್ಲಿದ್ದಂತೆಯೇ ಕೆಳಗಿವೆ.</p></div>
+<div lang="{{ page.lang | default: 'en' }}">
 {{ content }}
-<aside class="ask"><p>Sanchi Foundation's documentation is paid for by public contributions, and all donors receive a receipt. Donations are recognised under section 80G.</p><p><a class="btn" href="{{ '/support-us/' | relative_url }}">Donate</a></p></aside>
 </div>
-{% if page.series %}{% assign rel = site.recordings | where: "listed", true | where: "series", page.series | sort: "date" %}<section class="wrap"><h2>Recordings</h2><ul role="list" class="cards">{% for r in rel %}{% include card.html r=r %}{% endfor %}</ul></section>{% endif %}
+<aside class="ask"><p><span class="kn">ಸಂಚಿ ಫೌಂಡೇಶನ್‌ನ ದಾಖಲೀಕರಣ ನಡೆಯುವುದು ಸಾರ್ವಜನಿಕರ ದೇಣಿಗೆಯಿಂದ. ಎಲ್ಲ ದಾನಿಗಳಿಗೂ ರಸೀದಿ ದೊರೆಯುತ್ತದೆ. ದೇಣಿಗೆಗಳಿಗೆ ಸೆಕ್ಷನ್ 80G ಅಡಿಯಲ್ಲಿ ಮಾನ್ಯತೆ ಇದೆ.</span><span class="en">Sanchi Foundation's documentation is paid for by public contributions, and all donors receive a receipt. Donations are recognised under section 80G.</span></p><p><a class="btn" href="{{ '/support-us/' | relative_url }}"><span class="kn">ದೇಣಿಗೆ ನೀಡಿ</span><span class="en">Donate</span></a></p></aside>
+</div>
+{% if page.series %}{% assign rel = site.recordings | where: "listed", true | where: "series", page.series | sort: "date" %}<section class="wrap"><h2><span class="kn">ದಾಖಲೆಗಳು</span><span class="en">Recordings</span></h2><ul role="list" class="cards">{% for r in rel %}{% include card.html r=r %}{% endfor %}</ul></section>{% endif %}
 </article>

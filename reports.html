@@ -1,7 +1,8 @@
 ---
 title: Annual reports
+title_kn: "ವಾರ್ಷಿಕ ವರದಿಗಳು"
 permalink: /reports/
-description: What Sanchi Foundation documented each year, from 2014 onwards.
+description: "2014ರಿಂದ ಪ್ರತಿ ವರ್ಷ ಸಂಚಿ ಫೌಂಡೇಶನ್ ದಾಖಲಿಸಿದ್ದರ ವಿವರ."
 ---
-<p>Sanchi Foundation began in 2014. The 2022–2025 report was published by Sanchi Foundation and Sanchaya. Each of its three years also has its own page. Earlier years are compiled here from dated public sources, with the gaps shown. Upcoming years have a page ready to fill in.</p>
-<ul role="list" class="ylist">{% assign rs = site.reports | reverse %}{% for r in rs %}<li><a href="{{ r.url }}">{{ r.short }}</a><div><p>{{ r.summary }}</p><p class="note">{{ site.data.report_status[r.status] }}</p></div></li>{% endfor %}</ul>
+<p><span class="kn">ಸಂಚಿ ಫೌಂಡೇಶನ್ 2014ರಲ್ಲಿ ಆರಂಭವಾಯಿತು. 2022–2025ರ ವರದಿಯನ್ನು ಸಂಚಿ ಫೌಂಡೇಶನ್ ಮತ್ತು ಸಂಚಯ ಪ್ರಕಟಿಸಿವೆ. ಅದರ ಮೂರು ವರ್ಷಗಳಿಗೂ ಪ್ರತ್ಯೇಕ ಪುಟಗಳಿವೆ. ಹಿಂದಿನ ವರ್ಷಗಳ ವಿವರಗಳನ್ನು ದಿನಾಂಕವಿರುವ ಸಾರ್ವಜನಿಕ ಆಕರಗಳಿಂದ ಸಂಗ್ರಹಿಸಲಾಗಿದ್ದು, ಇನ್ನೂ ಸಿಗದ ಮಾಹಿತಿಯನ್ನು ಹಾಗೆಯೇ ತೋರಿಸಲಾಗಿದೆ. ಮುಂದಿನ ವರ್ಷಗಳಿಗೂ ಪುಟಗಳು ಸಿದ್ಧವಾಗಿವೆ.</span><span class="en">Sanchi Foundation began in 2014. The 2022–2025 report was published by Sanchi Foundation and Sanchaya. Each of its three years also has its own page. Earlier years are compiled here from dated public sources, with the gaps shown. Upcoming years have a page ready to fill in.</span></p>
+<ul role="list" class="ylist">{% assign rs = site.reports | reverse %}{% for r in rs %}<li><a href="{{ r.url }}"><span class="kn">{{ r.short_kn | default: r.short }}</span><span class="en">{{ r.short }}</span></a><div><p><span class="kn">{{ r.description }}</span><span class="en">{{ r.summary }}</span></p><p class="note"><span class="kn">{{ site.data.report_status[r.status].kn }}</span><span class="en">{{ site.data.report_status[r.status].en }}</span></p></div></li>{% endfor %}</ul>

@@ -1,7 +1,7 @@
-- { label: Watch, url: /video/ }
-- { label: TV, url: /tv/ }
-- { label: Radio, url: /audio/ }
-- { label: Projects, url: /projects/ }
-- { label: Sanchaya, url: /sanchaya/ }
-- { label: Reports, url: /reports/ }
-- { label: About, url: /about-sanchi/ }
+- { label: Watch, kn: ವೀಕ್ಷಿಸಿ, url: /video/ }
+- { label: TV, kn: ಟಿವಿ, url: /tv/ }
+- { label: Radio, kn: ರೇಡಿಯೋ, url: /audio/ }
+- { label: Projects, kn: ಯೋಜನೆಗಳು, url: /projects/ }
+- { label: Sanchaya, kn: ಸಂಚಯ, url: /sanchaya/ }
+- { label: Reports, kn: ವರದಿಗಳು, url: /reports/ }
+- { label: About, kn: ನಮ್ಮ ಬಗ್ಗೆ, url: /about-sanchi/ }

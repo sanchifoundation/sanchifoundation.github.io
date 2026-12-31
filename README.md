@@ -28,9 +28,18 @@ New uploads are added for you every Monday from the channel's feed (`.github/wor
 
 - `uploaded` is the date the video went on YouTube. The yearly reports count these.
 
+## Two languages
+
+The site opens in Kannada. The button in the header switches to English and the choice is remembered on that device (`sanchi-lang`). Both languages are in the same page at the same address, so write both whenever you change a text:
+
+- Text in a page: `<span class="kn">ಕನ್ನಡ</span><span class="en">English</span>`, or the same classes on whole paragraphs. Text without either class shows in both.
+- Labels, menu options and messages in `site.js`: one text with the Kannada first, `"ಕನ್ನಡ · English"`.
+- In the lines at the top of a page, `title_kn` is the Kannada title and `description` is written in Kannada. Reports also have `missing_kn` and `short_kn`.
+- Kannada names for series and project groups are in `_data/names.yml`. A recording without `title_kn` shows its English title.
+
 ## Yearly reports
 
-Each year is a file in `_reports/`. Replace the text, delete lines from `missing` as they are supplied, and set `status` to one of the keys in `_data/report_status.yml`. For a new year, copy the last file and raise `order` by one. `year_from: 2026` lists what the channel published from April 2026 to March 2027.
+Each year is a file in `_reports/`. Replace the text, delete lines from `missing` and `missing_kn` as they are supplied, and set `status` to one of the keys in `_data/report_status.yml`. For a new year, copy the last file and raise `order` by one. `year_from: 2026` lists what the channel published from April 2026 to March 2027.
 
 ## Other pages
 

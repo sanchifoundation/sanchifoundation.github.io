@@ -1,37 +1,40 @@
 <!doctype html>
-<html lang="{{ page.lang | default: site.lang }}">
+<html lang="kn">
 <head>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('sanchi-lang')==='en')document.documentElement.lang='en'}catch{}</script>
+<noscript><style>.lang{display:none}</style></noscript>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#151011" media="(prefers-color-scheme:dark)">
-{% capture seo %}{% seo %}{% endcapture %}{% if page.image %}{{ seo }}{% else %}{% comment %} Picture shown when a link is shared: the video's own, or a site card {% endcomment %}{% capture pic %}{% if page.youtube %}https://i.ytimg.com/vi/{{ page.youtube }}/hqdefault.jpg{% else %}{{ page.share | default: '/assets/img/share.jpg?v=2' | absolute_url }}{% endif %}{% endcapture %}{% capture card %}<meta property="og:image" content="{{ pic }}">
+{% capture seo %}{% seo %}{% endcapture %}{% if page.title_kn %}{% comment %} Both titles in the browser tab, search results and link previews {% endcomment %}{% assign ten = page.title | smartify | strip_html | escape_once %}{% capture tkn %}{{ page.title_kn | escape_once }} · {{ ten }}{% endcapture %}{% capture a %}<title>{{ ten }} |{% endcapture %}{% capture b %}<title>{{ tkn }} |{% endcapture %}{% capture c %}title" content="{{ ten }}"{% endcapture %}{% capture d %}title" content="{{ tkn }}"{% endcapture %}{% assign seo = seo | replace: a, b | replace: c, d %}{% endif %}{% if page.image %}{{ seo }}{% else %}{% comment %} Picture shown when a link is shared: the video's own, or a site card {% endcomment %}{% capture pic %}{% if page.youtube %}https://i.ytimg.com/vi/{{ page.youtube }}/hqdefault.jpg{% else %}{{ page.share | default: '/assets/img/share.jpg?v=2' | absolute_url }}{% endif %}{% endcapture %}{% capture card %}<meta property="og:image" content="{{ pic }}">
 {% unless page.youtube %}<meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-{% endunless %}<meta property="og:image:alt" content="{{ page.title | default: 'Sanchi Foundation, archiving for the future' | escape }}">
+{% endunless %}<meta property="og:image:alt" content="{{ page.title | default: 'ಸಂಚಿ ಫೌಂಡೇಶನ್, ಭವಿಷ್ಯಕ್ಕಾಗಿ ದಾಖಲೀಕರಣ' | escape }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{ pic }}">{% endcapture %}{{ seo | replace: '<meta name="twitter:card" content="summary" />', card }}{% endif %}
 {% feed_meta %}
 <link rel="icon" href="{{ '/assets/img/sanchi-logo.png' | relative_url }}">
-<link rel="preload" href="{{ '/assets/fonts/anek-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/anek-kannada.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body class="{{ page.body_class }}">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main"><span class="kn">ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ಹೋಗಿ</span><span class="en">Skip to content</span></a>
 <header class="top">
-  <a class="brand" href="{{ '/' | relative_url }}"><picture><source media="(prefers-color-scheme:dark)" srcset="{{ '/assets/img/sanchi-full-logo-dark.png' | relative_url }}"><img src="{{ '/assets/img/sanchi-full-logo.png' | relative_url }}" alt="Sanchi Foundation: Archiving for future" width="152" height="60"></picture></a>
-  {% assign u = page.url | absolute_url | url_encode %}{% assign ti = page.title | default: site.title %}{% assign te = ti | url_encode | replace: '+', '%20' %}<button class="share" popovertarget="share" aria-label="Share this page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.5 12 3l4 3.5M8 10H5v11h14V10h-3"/></svg></button>
-  <div id="share" popover role="group" aria-label="Share this page" data-url="{{ page.url | absolute_url }}" data-title="{{ ti | escape }}">
-    <a href="https://wa.me/?text={{ te }}%20{{ u }}" target="_blank" rel="noopener">WhatsApp</a>
-    <a href="https://www.facebook.com/sharer/sharer.php?u={{ u }}" target="_blank" rel="noopener">Facebook</a>
-    <a href="https://x.com/intent/post?text={{ te }}&amp;url={{ u }}" target="_blank" rel="noopener">X</a>
-    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ u }}" target="_blank" rel="noopener">LinkedIn</a>
-    <button id="copy" aria-live="polite">Copy link</button>
+  <a class="brand" href="{{ '/' | relative_url }}"><picture><source media="(prefers-color-scheme:dark)" srcset="{{ '/assets/img/sanchi-full-logo-dark.png' | relative_url }}"><img src="{{ '/assets/img/sanchi-full-logo.png' | relative_url }}" alt="ಸಂಚಿ ಫೌಂಡೇಶನ್: ಭವಿಷ್ಯಕ್ಕಾಗಿ ದಾಖಲೀಕರಣ · Sanchi Foundation: Archiving for future" width="152" height="60"></picture></a>
+  {% assign u = page.url | absolute_url | url_encode %}{% assign ti = page.title | default: site.title %}{% if page.title_kn %}{% assign ti = page.title | prepend: ' · ' | prepend: page.title_kn %}{% endif %}{% assign te = ti | url_encode | replace: '+', '%20' %}<button class="lang"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c-1 4-4 7-7 8M13 21l4-9 4 9M14.5 18h5"/></svg><span class="kn" lang="en">English</span><span class="en" lang="kn">ಕನ್ನಡ</span></button>
+  <button class="share" popovertarget="share" aria-label="ಈ ಪುಟವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ · Share this page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.5 12 3l4 3.5M8 10H5v11h14V10h-3"/></svg></button>
+  <div id="share" popover role="group" aria-label="ಈ ಪುಟವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ · Share this page" data-url="{{ page.url | absolute_url }}" data-title="{{ ti | escape }}">
+    <a href="https://wa.me/?text={{ te }}%20{{ u }}" target="_blank" rel="noopener"><span class="kn">ವಾಟ್ಸ್ಆ್ಯಪ್</span><span class="en">WhatsApp</span></a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u={{ u }}" target="_blank" rel="noopener"><span class="kn">ಫೇಸ್‌ಬುಕ್</span><span class="en">Facebook</span></a>
+    <a href="https://x.com/intent/post?text={{ te }}&amp;url={{ u }}" target="_blank" rel="noopener"><span class="kn">ಎಕ್ಸ್</span><span class="en">X</span></a>
+    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ u }}" target="_blank" rel="noopener"><span class="kn">ಲಿಂಕ್ಡ್‌ಇನ್</span><span class="en">LinkedIn</span></a>
+    <button id="copy" aria-live="polite"><span class="kn">ಕೊಂಡಿ ನಕಲಿಸಿ</span><span class="en">Copy link</span></button>
   </div>
-  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main">
-    {% for n in site.data.nav %}<a href="{{ n.url | relative_url }}"{% if page.url == n.url %} aria-current="page"{% endif %}>{{ n.label }}</a>
-    {% endfor %}<a class="btn" href="{{ '/support-us/' | relative_url }}">Donate</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav"><span class="kn">ಮೆನು</span><span class="en">Menu</span></button>
+  <nav id="nav" aria-label="ಮುಖ್ಯ ಮೆನು · Main">
+    {% for n in site.data.nav %}<a href="{{ n.url | relative_url }}"{% if page.url == n.url %} aria-current="page"{% endif %}><span class="kn">{{ n.kn }}</span><span class="en">{{ n.label }}</span></a>
+    {% endfor %}<a class="btn" href="{{ '/support-us/' | relative_url }}"><span class="kn">ದೇಣಿಗೆ ನೀಡಿ</span><span class="en">Donate</span></a>
   </nav>
 </header>
 <main id="main" tabindex="-1">
@@ -39,34 +42,34 @@
 </main>
 <footer class="foot">
   <div>
-    <p><strong>Sanchi Foundation ®</strong></p>
-    <p>A not-for-profit documenting audio-visual heritage since 2014.</p>
+    <p><strong><span class="kn">ಸಂಚಿ ಫೌಂಡೇಶನ್ ®</span><span class="en">Sanchi Foundation ®</span></strong></p>
+    <p><span class="kn">2014ರಿಂದ ದೃಶ್ಯ-ಶ್ರವ್ಯ ಪರಂಪರೆಯನ್ನು ದಾಖಲಿಸುತ್ತಿರುವ ಲಾಭರಹಿತ ಸಂಸ್ಥೆ.</span><span class="en">A not-for-profit documenting audio-visual heritage since 2014.</span></p>
     <p><a href="mailto:{{ site.email }}">{{ site.email }}</a><br><a href="tel:{{ site.phone | remove: ' ' }}">{{ site.phone }}</a></p>
   </div>
-  <nav aria-label="Archive"><strong>Archive</strong>
-    <a href="{{ '/video/' | relative_url }}">All recordings</a>
-    <a href="{{ '/tv/' | relative_url }}">Sanchi TV</a>
-    <a href="{{ '/audio/' | relative_url }}">Sanchi Radio</a>
-    <a href="{{ '/ninasam-archive/' | relative_url }}">Ninasam archive</a>
-    <a href="{{ '/mantapa-prabhakara-upadhya/' | relative_url }}">Mantap Prabhakara Upadhya</a>
-    <a href="{{ '/kaavya-kannadi/' | relative_url }}">Kaavya Kannadi</a>
-    <a href="{{ '/books/' | relative_url }}">Books</a>
+  <nav aria-label="ಸಂಗ್ರಹ · Archive"><strong><span class="kn">ಸಂಗ್ರಹ</span><span class="en">Archive</span></strong>
+    <a href="{{ '/video/' | relative_url }}"><span class="kn">ಎಲ್ಲ ದಾಖಲೆಗಳು</span><span class="en">All recordings</span></a>
+    <a href="{{ '/tv/' | relative_url }}"><span class="kn">ಸಂಚಿ ಟಿವಿ</span><span class="en">Sanchi TV</span></a>
+    <a href="{{ '/audio/' | relative_url }}"><span class="kn">ಸಂಚಿ ರೇಡಿಯೋ</span><span class="en">Sanchi Radio</span></a>
+    <a href="{{ '/ninasam-archive/' | relative_url }}"><span class="kn">ನೀನಾಸಮ್ ಸಂಗ್ರಹ</span><span class="en">Ninasam archive</span></a>
+    <a href="{{ '/mantapa-prabhakara-upadhya/' | relative_url }}"><span class="kn">ಮಂಟಪ ಪ್ರಭಾಕರ ಉಪಾಧ್ಯ</span><span class="en">Mantap Prabhakara Upadhya</span></a>
+    <a href="{{ '/kaavya-kannadi/' | relative_url }}"><span class="kn">ಕಾವ್ಯ ಕನ್ನಡಿ</span><span class="en">Kaavya Kannadi</span></a>
+    <a href="{{ '/books/' | relative_url }}"><span class="kn">ಪುಸ್ತಕಗಳು</span><span class="en">Books</span></a>
   </nav>
-  <nav aria-label="Foundation"><strong>Foundation</strong>
-    <a href="{{ '/about-sanchi/' | relative_url }}">About</a>
-    <a href="{{ '/team/' | relative_url }}">Team</a>
-    <a href="{{ '/reports/' | relative_url }}">Annual reports</a>
-    <a href="{{ '/governance/' | relative_url }}">Governance and tax status</a>
-    <a href="{{ '/events/' | relative_url }}">Events</a>
-    <a href="{{ '/contact-us/' | relative_url }}">Contact</a>
+  <nav aria-label="ಸಂಸ್ಥೆ · Foundation"><strong><span class="kn">ಸಂಸ್ಥೆ</span><span class="en">Foundation</span></strong>
+    <a href="{{ '/about-sanchi/' | relative_url }}"><span class="kn">ನಮ್ಮ ಬಗ್ಗೆ</span><span class="en">About</span></a>
+    <a href="{{ '/team/' | relative_url }}"><span class="kn">ತಂಡ</span><span class="en">Team</span></a>
+    <a href="{{ '/reports/' | relative_url }}"><span class="kn">ವಾರ್ಷಿಕ ವರದಿಗಳು</span><span class="en">Annual reports</span></a>
+    <a href="{{ '/governance/' | relative_url }}"><span class="kn">ಆಡಳಿತ ಮತ್ತು ತೆರಿಗೆ ಮಾಹಿತಿ</span><span class="en">Governance and tax status</span></a>
+    <a href="{{ '/events/' | relative_url }}"><span class="kn">ಕಾರ್ಯಕ್ರಮಗಳು</span><span class="en">Events</span></a>
+    <a href="{{ '/contact-us/' | relative_url }}"><span class="kn">ಸಂಪರ್ಕಿಸಿ</span><span class="en">Contact</span></a>
   </nav>
-  <nav aria-label="Follow"><strong>Follow</strong>
-    <a href="{{ site.youtube }}">YouTube</a>
-    <a href="{{ site.facebook }}">Facebook</a>
-    <a href="{{ site.x_url }}">X</a>
-    <a href="{{ '/feed/recordings.xml' | relative_url }}">RSS feed</a>
+  <nav aria-label="ನಮ್ಮನ್ನು ಅನುಸರಿಸಿ · Follow"><strong><span class="kn">ನಮ್ಮನ್ನು ಅನುಸರಿಸಿ</span><span class="en">Follow</span></strong>
+    <a href="{{ site.youtube }}"><span class="kn">ಯೂಟ್ಯೂಬ್</span><span class="en">YouTube</span></a>
+    <a href="{{ site.facebook }}"><span class="kn">ಫೇಸ್‌ಬುಕ್</span><span class="en">Facebook</span></a>
+    <a href="{{ site.x_url }}"><span class="kn">ಎಕ್ಸ್</span><span class="en">X</span></a>
+    <a href="{{ '/feed/recordings.xml' | relative_url }}"><span class="kn">ಆರ್‌ಎಸ್‌ಎಸ್ ಫೀಡ್</span><span class="en">RSS feed</span></a>
   </nav>
-  <p class="lic">Except where noted, content on this site is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>.<br>Ideation and design: <a href="{{ '/team/' | relative_url }}">Omshivaprakash H L</a>.</p>
+  <p class="lic"><span class="kn">ಬೇರೆ ಸೂಚನೆ ಇಲ್ಲದಿದ್ದರೆ, ಈ ತಾಣದ ವಿಷಯವು <a href="https://creativecommons.org/licenses/by/4.0/">ಕ್ರಿಯೇಟಿವ್ ಕಾಮನ್ಸ್ ಆಟ್ರಿಬ್ಯೂಷನ್ 4.0</a> ಪರವಾನಗಿಯಲ್ಲಿದೆ.<br>ಪರಿಕಲ್ಪನೆ ಮತ್ತು ವಿನ್ಯಾಸ: <a href="{{ '/team/' | relative_url }}">ಓಂಶಿವಪ್ರಕಾಶ್ ಎಚ್. ಎಲ್.</a></span><span class="en">Except where noted, content on this site is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>.<br>Ideation and design: <a href="{{ '/team/' | relative_url }}">Omshivaprakash H L</a>.</span></p>
 </footer>
 <script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
