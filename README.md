@@ -47,7 +47,7 @@ The page `/media/` lists `_data/coverage.yml`. Copy an entry, change it, and kee
 
 ## Other pages
 
-Pages are the `.html` files in the main folder. Projects are in `_projects/`. Portal links are in `_data/portals.yml`. The work shown on `/fund/` is in `_data/initiatives.yml`; its Donate buttons all lead to `/support-us/`, so payment changes are made only there and in `_config.yml`. Email, phone, social links and Razorpay button ids are in `_config.yml`.
+Pages are the `.html` files in the main folder. Projects are in `_projects/`. Portal links are in `_data/portals.yml`. "Other ways to help" is in `_includes/ways.html` and shows on `/support-us/`, `/fund/` and `/sponsors/`. The work shown on `/fund/` is in `_data/initiatives.yml`; its Donate buttons all lead to `/support-us/`, so payment changes are made only there and in `_config.yml`. Email, phone, social links and Razorpay button ids are in `_config.yml`.
 
 ## Check before a large change
 
