@@ -95,6 +95,7 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
 .prose input{font:inherit;min-height:2.75rem;max-width:100%;padding:.4em .7em;border:1px solid var(--edge);border-radius:.6rem;background:var(--bg);color:var(--ink)}
 .prose{max-width:44rem;margin-inline:auto;padding:3rem 1.25rem}
 .prose img{display:block;margin:1.5rem 0}
+.prose .thumb img{margin:0;filter:none}
 .prose p img{display:inline-block}
 .prose p,.prose li{overflow-wrap:anywhere}
 .banner{display:block;width:100%;max-height:30rem;object-fit:cover}
@@ -186,7 +187,7 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
 @media (prefers-color-scheme:dark){
   .partners img,.sanchaya .logo,.prose img[src$=".png"]{background:#fff;padding:.5rem;border-radius:.6rem}
   .sanchaya .logo{padding:1.25rem 1.5rem;border-radius:1rem}
-  .prose img,.proj img,.banner{filter:brightness(.9)}
+  .prose img:not(.thumb img),.proj img,.banner{filter:brightness(.9)}
 }
 @media print{.top,.foot,.stage,.help,#filters,.years{display:none}}
 @media (prefers-color-scheme:dark){.work .y{fill:#5f1a22}.work text{fill:#fae098}}
