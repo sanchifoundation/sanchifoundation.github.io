@@ -106,6 +106,7 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
 .topics{color:var(--soft)}
 .cite{border-block:1px solid var(--line);padding:.8rem 0;margin:1.5rem 0}.cite summary{cursor:pointer;font-weight:600}
 .ask{background:var(--tint);padding:1.2rem 1.5rem;margin-top:3rem;border-radius:1rem}
+.help{display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:center;margin-top:2rem}.help>div{flex:1 1 18rem}.help h2{font-size:1.4rem;margin:0}.help p{margin:.3em 0}
 
 .lib{padding-block:3rem}
 #filters{display:flex;flex-wrap:wrap;gap:1rem;align-items:end;background:var(--tint);padding:1.2rem;border-radius:1rem}
@@ -185,4 +186,4 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
   .sanchaya .logo{padding:1.25rem 1.5rem;border-radius:1rem}
   .prose img,.proj img,.banner{filter:brightness(.9)}
 }
-@media print{.top,.foot,.stage,#filters,.years{display:none}}
+@media print{.top,.foot,.stage,.help,#filters,.years{display:none}}

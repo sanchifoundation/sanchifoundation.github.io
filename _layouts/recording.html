@@ -17,6 +17,7 @@ layout: default
 <p>{{ page.title | escape }}{% if page.title_kn %} ({{ page.title_kn }}){% endif %}{% if page.year %}, {{ page.year }}{% endif %}. Sanchi Foundation. https://youtu.be/{{ page.youtube }}</p>
 <p>Shared under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a> unless the recording says otherwise.</p></details>
 <p class="more"><a href="mailto:{{ site.email }}?subject={{ page.title | prepend: 'Correction: ' | uri_escape }}">Correct or add to these details</a></p>
+{% include ask.html text="Recordings like this are free for everyone to watch, share and teach with. Public contributions pay for making them." %}
 </div>
 {% if page.series %}{% assign rel = site.recordings | where: "listed", true | where: "series", page.series %}{% assign relname = page.series %}{% else %}{% assign rel = site.recordings | where: "listed", true | where: "form", page.form %}{% assign relname = page.form %}{% endif %}
 {% if rel.size > 1 %}<section class="wrap"><h2>More from {{ relname | default: "the archive" }}</h2><ul role="list" class="cards">

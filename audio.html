@@ -7,6 +7,7 @@ description: Press play and listen. Theatre songs, music, Talamaddale and talks 
 ---
 {% assign kinds = "Theatre songs,Music,Talamaddale,Talks" %}<div class="wrap lib"><h1>Sanchi Radio</h1>
 {% include player.html mode="radio" name="Sanchi Radio" kinds=kinds %}
+{% include ask.html text="Everything on Sanchi Radio is free to hear. Public contributions pay for making the recordings." %}
 <h2>Or pick something yourself</h2>
 {% assign ks = kinds | split: "," %}{% for k in ks %}{% assign rs = site.recordings | where: "listed", true | where: "form", k | sort: "title" %}
 <details id="{{ k | slugify }}" class="tracks"><summary>{{ k }}, {{ rs.size }} recordings</summary>
