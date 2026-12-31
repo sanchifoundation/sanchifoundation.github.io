@@ -4,11 +4,47 @@
   menu.onclick = () => menu.setAttribute('aria-expanded', $('#nav').classList.toggle('open'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#nav.open')) { menu.click(); menu.focus(); } });
 
+  // Phones and tablets open their own share sheet; computers get the menu in the header
+  const share = $('#share'), copy = $('#copy');
+  if (navigator.share && matchMedia('(pointer:coarse)').matches) $('.share').onclick = e => {
+    e.preventDefault();
+    navigator.share({ title: share.dataset.title, url: share.dataset.url }).catch(() => {});
+  };
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(share.dataset.url); copy.textContent = 'Link copied'; }
+    catch { prompt('Copy this link', share.dataset.url); }
+    setTimeout(() => { copy.textContent = 'Copy link'; }, 3000);
+  };
+
+  // Cover pictures take turns until paused; with Reduce Motion they wait for a press
+  const cover = $('#cover');
+  if (cover) {
+    const pics = $$('img', cover), hold = $('#hold'), cap = $('.cap a');
+    let n = 0, timer;
+    const load = i => { const p = pics[i % pics.length]; if (!p.src) p.src = p.dataset.src; return p; };
+    const step = () => {
+      const p = load(n + 1);
+      if (!p.complete || !p.naturalWidth || cap.matches(':hover,:focus')) return;
+      pics[n].classList.remove('on'); p.classList.add('on');
+      n = (n + 1) % pics.length;
+      cap.textContent = p.dataset.cap; cap.href = p.dataset.href;
+      load(n + 1);
+    };
+    const run = on => {
+      clearInterval(timer); timer = on && setInterval(step, 7000);
+      hold.classList.toggle('on', on); hold.setAttribute('aria-label', on ? 'Pause pictures' : 'Play pictures');
+      if (on) load(n + 1);
+    };
+    hold.onclick = () => { const on = !timer; run(on); if (on) step(); };
+    hold.hidden = false;
+    addEventListener('load', () => run(!matchMedia('(prefers-reduced-motion:reduce)').matches));
+  }
+
   // Videos load from YouTube only after a click
   $$('.yt').forEach(d => {
-    const { id, list, title } = d.dataset, b = document.createElement('button');
+    const { id, list, title, img } = d.dataset, b = document.createElement('button');
     b.setAttribute('aria-label', 'Play ' + (title || 'video'));
-    if (id) b.style.backgroundImage = `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
+    if (id) b.style.backgroundImage = `url(${img || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`})`;
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z"/></svg>';
     b.onclick = () => {
       const f = document.createElement('iframe');

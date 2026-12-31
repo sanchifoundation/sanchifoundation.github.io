@@ -4,7 +4,13 @@ body_class: home
 description: Watch and listen to Karnataka's theatre, Yakshagana, Talamaddale, music and talks, recorded and kept free by Sanchi Foundation.
 ---
 {% assign all = site.recordings | where: "listed", true %}<section class="hero">
-  <img class="face l" src="{{ '/assets/img/hero-yakshagana-stage.jpg' | relative_url }}" alt="Yakshagana performer on stage in Babruvahana Kalaga" width="640" height="720">
+  <div class="face l" id="cover">
+    <img class="on" src="{{ '/assets/img/cover-yakshagana.jpg' | relative_url }}" alt="Yakshagana performer on stage in Babruvahana Kalaga" width="640" height="720" data-cap="Yakshagana: Babruvahana Kalaga" data-href="{{ '/yakshagana-babruvahana-kalaga-ಯಕ್ಷಗಾನ-ಬಬ್ರುಬಾಹನ-ಕಾ/' | relative_url }}">
+    <img data-src="{{ '/assets/img/cover-theatre.jpg' | relative_url }}" alt="Actor holding a plate heaped with flowers in the play Muktadhaara" width="640" height="720" data-cap="Theatre: Muktadhaara" data-href="{{ '/muktadhaara-ಮುಕ್ತಧಾರಾ/' | relative_url }}">
+    <img data-src="{{ '/assets/img/cover-talamaddale.jpg' | relative_url }}" alt="Talamaddale artist speaking at a microphone, one hand raised" width="640" height="720" data-cap="Talamaddale: a demonstration" data-href="{{ '/talamaddale-demonstation-ತಾಳಮದ್ದಳೆ-ಪ್ರಾತ್ಯಕ್ಷ/' | relative_url }}">
+    <img data-src="{{ '/assets/img/cover-music.jpg' | relative_url }}" alt="T. M. Krishna singing at a Carnatic concert" width="640" height="720" data-cap="Music: T. M. Krishna in concert" data-href="{{ '/carnatic-music-concert-by-t-m-krishna-ಟಿ-ಎಂ-ಕೃಷ್ಣ-ಅವರ-ಕರ್ನಾ/' | relative_url }}">
+    <img data-src="{{ '/assets/img/cover-documentation.jpg' | relative_url }}" alt="Volunteer turning the pages of a book on a scanner in a library" width="640" height="720" data-cap="Documentation: scanning books at Gandhi Bhavana" data-href="{{ '/recordings/b1IgEKABKVg/' | relative_url }}">
+  </div>
   <img class="face r" src="{{ '/assets/img/hero-kirita.svg' | relative_url }}" alt="" width="620" height="743">
   <div class="inner">
     <h1><span lang="kn">ಭವಿಷ್ಯಕ್ಕಾಗಿ ದಾಖಲೀಕರಣ</span>Karnataka's theatre, songs and talks, archived for the future</h1>
@@ -14,6 +20,7 @@ description: Watch and listen to Karnataka's theatre, Yakshagana, Talamaddale, m
       <button>Search</button>
     </form>
     <p>{{ all.size }} recordings, free to watch, share and teach with.</p>
+    <p class="cap"><button id="hold" hidden aria-label="Pause pictures"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="i-play" d="M7 4l14 8-14 8z"/></svg></button><a href="{{ '/yakshagana-babruvahana-kalaga-ಯಕ್ಷಗಾನ-ಬಬ್ರುಬಾಹನ-ಕಾ/' | relative_url }}">Yakshagana: Babruvahana Kalaga</a></p>
   </div>
 </section>
 <nav class="forms" aria-label="Browse by art form">
@@ -36,13 +43,15 @@ description: Watch and listen to Karnataka's theatre, Yakshagana, Talamaddale, m
 <div class="two"><div>
 <p>History is written based on various knowledge sources documented from time to time. In Karnataka, not enough of that documentation exists. Some collections are exclusive and difficult for most people to reach, and they are not centralised for easy access. Keeping all this in mind, some of us got together to start a portal for documentation. We named it Sanchi Foundation.</p>
 <p class="more"><a href="{{ '/about-sanchi/' | relative_url }}">Read our story</a></p>
-</div><div class="yt" data-id="l0ew5694-H8" data-title="Sanchi Foundation, archiving for future"></div></div>
+</div><div class="yt" data-id="l0ew5694-H8" data-title="Sanchi Foundation, archiving for future" data-img="{{ '/assets/img/story.jpg' | relative_url }}"></div></div></section>
+
+<section class="tint"><div class="wrap"><h2 class="vh">What we do</h2>
 <dl class="work">
 <div><dt><svg viewBox="0 0 48 48" width="60" height="60" fill="none" stroke="#b33d47" stroke-width="2" aria-hidden="true"><path class="y" fill="#fae098" stroke="none" d="M11 33a13 13 0 0 1 26 0z"/><path d="M4 33a20 20 0 0 1 40 0M11 33a13 13 0 0 1 26 0M18 33a6 6 0 0 1 12 0M4 33h40v6H4zM37.0 33.0L44.0 33.0M36.0 28.0L42.5 25.3M33.2 23.8L38.1 18.9M29.0 21.0L31.7 14.5M24.0 20.0L24.0 13.0M19.0 21.0L16.3 14.5M14.8 23.8L9.9 18.9M12.0 28.0L5.5 25.3M11.0 33.0L4.0 33.0"/></svg>Documenting art</dt><dd>Capturing the human expression of creative skill and imagination, to pass that knowledge to the next generation.</dd></div>
 <div><dt><svg viewBox="0 0 48 48" width="60" height="60" fill="none" stroke="#b33d47" stroke-width="2" aria-hidden="true"><path class="y" fill="#fae098" stroke="none" d="M5 9h38v9H5z"/><path d="M5 9h38v9H5zM8 18v22h32V18M18 25h12v5H18z"/></svg>Archiving history</dt><dd>Documenting the knowledge of the learned people among us creates an archive for the future.</dd></div>
 <div><dt><svg viewBox="0 0 48 48" width="60" height="60" fill="none" stroke="#b33d47" stroke-width="2" aria-hidden="true"><path class="y" fill="#fae098" stroke="none" d="M4 14h28v21H4z"/><path d="M4 14h28v21H4zM32 22l12-7v19l-12-7zM15 19.5v10l8-5z"/></svg>Visual culture</dt><dd>Collective human achievement is better captured in audio-visual form, to relive those moments for generations to come.</dd></div>
 <div><dt><svg viewBox="0 0 48 48" width="60" height="60" fill="none" stroke="#b33d47" stroke-width="2" aria-hidden="true"><path class="y" fill="#fae098" stroke="none" d="M24 13C18 9 11 8 4 9v28c7-1 14 0 20 4z"/><path d="M24 13C18 9 11 8 4 9v28c7-1 14 0 20 4 6-4 13-5 20-4V9c-7-1-14 0-20 4zM24 13v28M30 19c3-1.5 6-2 9-2M30 26c3-1.5 6-2 9-2"/><text x="14" y="30" lang="kn">ಅ</text></svg>Digitising literature</dt><dd>Inscriptions, manuscripts, books and many other forms of knowledge need preserving in the latest possible technology.</dd></div>
-</dl></section>
+</dl></div></section>
 
 <section class="wrap"><h2>Projects</h2>
 <ul role="list" class="proj">{% assign ps = site.projects | reverse %}{% for p in ps limit: 6 %}<li><a href="{{ p.url | relative_url }}"><img src="{{ p.image | relative_url }}" alt="" loading="lazy"><span>{{ p.title }}</span></a></li>{% endfor %}</ul>
