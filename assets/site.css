@@ -85,8 +85,8 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
 .proj a{display:block;overflow-wrap:anywhere;text-decoration:none;color:var(--ink);font-weight:600}
 .proj img{width:100%;aspect-ratio:21/9;object-fit:cover;display:block;margin-bottom:.4rem;border-radius:.75rem}
 .proj a:hover{color:var(--link);text-decoration:underline}
-.sanchaya{background:var(--haldi);padding-block:2rem}
-.sanchaya a{color:var(--hover);font-weight:600}.sanchaya .logo{justify-self:center;width:20rem}
+.sanchaya{background:var(--tint);padding-block:2rem}
+.sanchaya a{font-weight:600}.sanchaya .logo{justify-self:center;width:20rem}
 .give{align-items:start}
 .partners img{height:3rem;width:auto;margin-right:2.5rem;vertical-align:middle;max-width:14rem;object-fit:contain}
 
@@ -163,8 +163,8 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
   .facts,.portals ul,.tabs{gap:0 1.5rem}
 }
 @media (prefers-color-scheme:dark){
-  .sanchaya{background:var(--tint)}
   .partners img,.sanchaya .logo,.prose img[src$=".png"]{background:#fff;padding:.5rem;border-radius:.6rem}
+  .sanchaya .logo{padding:1.25rem 1.5rem;border-radius:1rem}
   .prose img,.proj img,.banner{filter:brightness(.9)}
 }
 @media print{.top,.foot,.stage,#filters,.years{display:none}}
