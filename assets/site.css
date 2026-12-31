@@ -122,6 +122,11 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
 .topics{color:var(--soft)}
 .cite{border-block:1px solid var(--line);padding:.8rem 0;margin:1.5rem 0}.cite summary{cursor:pointer;font-weight:600}
 .ask{background:var(--tint);padding:1.2rem 1.5rem;margin-top:3rem;border-radius:1rem}
+.appeals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr));gap:3rem 2.5rem;margin:2.5rem 0}
+.appeals section{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:1.5rem;align-items:start}.appeals h2{margin:0}
+.appeals img{width:100%;aspect-ratio:8/9;object-fit:cover;border-radius:1rem}.appeals img[src$=".png"]{object-fit:contain;background:#fff;border:1px solid var(--line);padding:1.25rem}
+.after{align-items:start}.proof b{font-size:1.8rem;line-height:1;font-stretch:80%;color:var(--link)}.ask h2:first-child{margin-top:0}
+.rhead.sponsor>div{max-width:78rem}.sponsor .btn{background:var(--haldi);color:var(--black)}.sponsor .btn:hover{background:#fff}
 .help{display:flex;flex-wrap:wrap;gap:.75rem 2rem;align-items:center;margin-top:2rem}.help>div{flex:1 1 18rem}.help h2{font-size:1.4rem;margin:0}.help p{margin:.3em 0}
 
 .lib{padding-block:3rem}
@@ -194,7 +199,7 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
   .radio{grid-template:"screen" auto "panel" auto "dial" auto/minmax(0,1fr)}.panel{text-align:center;justify-items:center}.dial{justify-content:center}
   .ylist li,.people li{grid-template-columns:1fr;gap:.3rem}
 }
-@media (max-width:30rem){.forms{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr))}.work{grid-template-columns:minmax(0,1fr);overflow-wrap:break-word}.work>div{position:relative;padding-left:5rem}.work svg{position:absolute;left:0;top:0}}
+@media (max-width:30rem){.appeals section{grid-template-columns:minmax(0,1fr)}.appeals img{aspect-ratio:4/3;object-position:50% 20%}.forms{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr))}.work{grid-template-columns:minmax(0,1fr);overflow-wrap:break-word}.work>div{position:relative;padding-left:5rem}.work svg{position:absolute;left:0;top:0}.work.plain>div{padding-left:0}}
 @media (pointer:coarse){
   .foot>div a,.facts a,.portals a,.cite summary{display:inline-block;padding-block:.55em;min-width:2.75rem}.foot nav a{display:block;padding-block:.6em}.ylist li>a,.tracks li a{padding-block:.6em}
   .facts,.portals ul{gap:0 1.5rem}

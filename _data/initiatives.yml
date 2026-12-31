@@ -1,0 +1,40 @@
+# One entry for each piece of work on /fund/. pay is the part of Support us that its Donate button opens: donate (Sanchi) or sanchaya.
+- id: ninasam
+  kn: ನೀನಾಸಮ್ ತಿರುಗಾಟ
+  en: Ninasam Tirugata
+  image: /assets/img/cover-theatre.jpg
+  text_kn: ನೀನಾಸಮ್ ತಿರುಗಾಟ ಪ್ರತಿ ವರ್ಷ ಹೊಸ ನಾಟಕಗಳನ್ನು ಕರ್ನಾಟಕದ ಊರೂರಿಗೆ ಕೊಂಡೊಯ್ಯುತ್ತದೆ. ಆ ವರ್ಷದ ತಿರುಗಾಟ ಮುಗಿದ ಮೇಲೆ ಉಳಿಯುವುದು ದಾಖಲೆ ಮಾತ್ರ. ಮುಂದಿನ ನಾಟಕಗಳನ್ನೂ ದಾಖಲಿಸಿ, ಎಲ್ಲರಿಗೂ ಮುಕ್ತವಾಗಿಡಲು ನೆರವಾಗಿ.
+  text_en: Every year Ninasam’s travelling company takes new plays across Karnataka. When the season ends, a recording is what remains. Help us film the next plays and keep them free to watch.
+  series: Ninasam Tirugata
+  proof_kn: ತಿರುಗಾಟದ ದಾಖಲೆಗಳು ಈಗಾಗಲೇ ಸಂಗ್ರಹದಲ್ಲಿವೆ
+  proof_en: Tirugata recordings already in the archive
+  pay: donate
+- id: yakshagana
+  kn: ಯಕ್ಷಗಾನ
+  en: Yakshagana
+  image: /assets/img/cover-yakshagana.jpg
+  text_kn: ಯಕ್ಷಗಾನದಲ್ಲಿ ಹಾಡು, ಕುಣಿತ, ವೇಷ ಮತ್ತು ಮಾತು ಒಂದಾಗುತ್ತವೆ. ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಪ್ರೇಕ್ಷಕರು ಮತ್ತೆ ಮತ್ತೆ ನೋಡಲು ಸಿಗುವಂತೆ, ಇನ್ನಷ್ಟು ಪ್ರದರ್ಶನಗಳನ್ನೂ ಕಲಾವಿದರನ್ನೂ ದಾಖಲಿಸಲು ನೆರವಾಗಿ.
+  text_en: Yakshagana brings song, dance, costume and spoken word together. Help us record more performances and artists, so that students and audiences can return to them.
+  form: Yakshagana
+  proof_kn: ಯಕ್ಷಗಾನದ ದಾಖಲೆಗಳು ಈಗಾಗಲೇ ಸಂಗ್ರಹದಲ್ಲಿವೆ
+  proof_en: Yakshagana recordings already in the archive
+  pay: donate
+- id: subtitles
+  kn: ಉಪಶೀರ್ಷಿಕೆ
+  en: Subtitles
+  image: /assets/img/cover-talamaddale.jpg
+  text_kn: ನಮ್ಮ ಹಲವು ದಾಖಲೆಗಳು ಕನ್ನಡದಲ್ಲಿವೆ. ಕನ್ನಡ ತಿಳಿಯದವರು, ಕಲಿಯುತ್ತಿರುವವರು ಮತ್ತು ಕಿವಿ ಕೇಳಿಸದವರಿಗೂ ಉಪಶೀರ್ಷಿಕೆಗಳು ಅವನ್ನು ತಲುಪಿಸುತ್ತವೆ.
+  text_en: Many of our recordings are in Kannada. Subtitles open them to people who do not speak it, to learners, and to viewers who are deaf or hard of hearing.
+  proof_kn: ದಾಖಲೆಗಳು ಸಂಗ್ರಹದಲ್ಲಿವೆ, ಹಲವು ಕನ್ನಡದಲ್ಲಿ
+  proof_en: recordings in the archive, many of them in Kannada
+  pay: donate
+- id: sanchaya
+  kn: ಸಂಚಯ
+  en: Sanchaya
+  image: /assets/img/sanchaya-logo.png
+  text_kn: ಸಂಚಯದ ಸ್ವಯಂಸೇವಕರು ಕನ್ನಡದ ಸಂಶೋಧನಾ ಉಪಕರಣ, ಅಕ್ಷರರೂಪ ಮತ್ತು ಡಿಜಿಟಲ್ ಗ್ರಂಥಾಲಯಗಳನ್ನು ಕಟ್ಟಿದ್ದಾರೆ. ಅವು ಎಲ್ಲರಿಗೂ ತೆರೆದಿರಲು ಸರ್ವರ್, ನಿರ್ವಹಣೆ ಮತ್ತು ಹೊಸ ಸಂಶೋಧನೆಗೆ ನಿರಂತರ ಬೆಂಬಲ ಬೇಕು.
+  text_en: Volunteers at Sanchaya have built Kannada’s research tools, revived typefaces and digital libraries. Servers, upkeep and new research need steady support to keep them open.
+  number: "13,973"
+  proof_kn: ಕೀರ್ತನೆಗಳನ್ನು ದಾಸ ಸಂಚಯದಲ್ಲಿ ಹುಡುಕಬಹುದು
+  proof_en: keertanes searchable in Daasa Sanchaya
+  pay: sanchaya
