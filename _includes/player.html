@@ -1,0 +1,12 @@
+{% comment %} Continuous player for Radio and TV. mode: radio or tv; kinds: art forms to offer; all: true adds a channel with everything. {% endcomment %}{% assign forms = include.kinds | split: "," %}{% assign word = "Stations" %}{% if include.mode == "tv" %}{% assign word = "Channels" %}{% endif %}<section class="player {{ include.mode }}" id="player" aria-label="{{ include.name }}">
+<div class="screen"><div id="yt"></div></div>
+<div class="panel">
+<div id="now" role="status"><p class="on">{{ include.name }}</p><p class="now">Choose a {% if include.mode == "tv" %}channel{% else %}station{% endif %}, or press play</p></div>
+<p class="keys"><button id="prev" aria-label="Previous" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+<button id="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 4l14 8-14 8z"/><path class="i-pause" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+<button id="next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button></p>
+<p id="upnext"></p>
+</div>
+<div class="dial" role="group" aria-label="{{ word }}">{% if include.all %}<button data-kind="" aria-pressed="false"><span lang="kn">ಎಲ್ಲವೂ</span> Everything</button>{% endif %}{% for f in site.data.forms %}{% if forms contains f.name %}<button data-kind="{{ f.name }}" aria-pressed="false"><span lang="kn">{{ f.kn }}</span> {{ f.name }}</button>{% endif %}{% endfor %}</div>
+<script type="application/json" id="tracks">[{% assign rs = site.recordings | where: "listed", true %}{% assign sep = "" %}{% for r in rs %}{% if include.all or forms contains r.form %}{{ sep }}{"id":{{ r.youtube | jsonify }},"t":{{ r.title | jsonify }},"k":{{ r.title_kn | jsonify }},"u":{{ r.url | relative_url | jsonify }},"f":{{ r.form | jsonify }}}{% assign sep = "," %}{% endif %}{% endfor %}]</script>
+</section>

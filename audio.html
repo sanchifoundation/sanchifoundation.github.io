@@ -1,16 +1,14 @@
 ---
 layout: default
-title: Listen
+title: Sanchi Radio
 permalink: /audio/
-description: Theatre songs, concerts, Talamaddale and lectures from the Sanchi Foundation archive, played one after another.
+description: Press play and listen. Theatre songs, music, Talamaddale and talks from the Sanchi Foundation archive, one after another.
 ---
-<div class="wrap lib"><h1>Listen</h1>
-<p class="lead">Pick anything and the rest of that list plays on after it. Everything here streams from our YouTube channel, so the small player stays on screen.</p>
-{% assign kinds = "Theatre songs,Music,Talamaddale,Talks" | split: "," %}
-<div class="tabs">{% for k in kinds %}<a href="#{{ k | slugify }}">{{ k }}</a>{% endfor %}</div>
-{% for k in kinds %}{% assign rs = site.recordings | where: "listed", true | where: "form", k | sort: "title" %}
-<section id="{{ k | slugify }}" class="tracks"><h2>{{ k }}</h2><button class="btn playall">Play all {{ rs.size }}</button>
+{% assign kinds = "Theatre songs,Music,Talamaddale,Talks" %}<div class="wrap lib"><h1>Sanchi Radio</h1>
+{% include player.html mode="radio" name="Sanchi Radio" kinds=kinds %}
+<h2>Or pick something yourself</h2>
+{% assign ks = kinds | split: "," %}{% for k in ks %}{% assign rs = site.recordings | where: "listed", true | where: "form", k | sort: "title" %}
+<details id="{{ k | slugify }}" class="tracks"><summary>{{ k }}, {{ rs.size }} recordings</summary>
 <ol role="list">{% for r in rs %}<li><button data-id="{{ r.youtube }}"><b>{{ r.title | escape }}</b>{% if r.title_kn %} <span lang="kn">{{ r.title_kn | escape }}</span>{% endif %}</button><a href="{{ r.url | relative_url }}" aria-label="Details: {{ r.title | escape }}">Details</a></li>
-{% endfor %}</ol></section>{% endfor %}
-<div id="dock" hidden><div id="player"></div><div><p id="now" role="status"></p><p><button id="prev">Previous</button> <button id="next">Next</button> <button id="stop">Stop</button></p></div></div>
+{% endfor %}</ol></details>{% endfor %}
 </div>

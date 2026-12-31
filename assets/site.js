@@ -48,36 +48,73 @@
     run();
   }
 
-  const dock = $('#dock');
-  if (dock) {
-    let queue = [], at = 0, player, ready;
+  // Sanchi Radio and Sanchi TV: play one recording after another. YouTube's terms need its player to stay visible.
+  const box = $('#player');
+  if (box) {
+    const tracks = JSON.parse($('#tracks').textContent), dial = $$('.dial button', box), play = $('#play');
+    let kind = null, queue = [], at = 0, player, ready, playing, fails = 0, waiting;
+    const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const fill = k => shuffle(tracks.filter(t => !k || t.f === k));
+    const el = (tag, text, o) => Object.assign(document.createElement(tag), { textContent: text }, o);
+    const say = text => { $('#now .on').textContent = text; };
+    const setPlaying = on => { playing = on; box.classList.toggle('playing', on); play.setAttribute('aria-label', on ? 'Pause' : 'Play'); };
     const show = () => {
-      $$('.tracks [aria-current]').forEach(b => b.removeAttribute('aria-current'));
-      queue[at].setAttribute('aria-current', 'true');
-      $('#now').textContent = $('b', queue[at]).textContent;
-      $('#prev').disabled = at === 0; $('#next').disabled = at === queue.length - 1;
+      const t = queue[at], line = el('p', '', { className: 'now' });
+      line.append(el('a', t.t, { href: t.u }));
+      if (t.k) line.append(' ', el('span', t.k, { lang: 'kn' }));
+      $('#now .now').replaceWith(line);
+      say(box.getAttribute('aria-label') + (kind ? ', ' + kind : ''));
+      $('#upnext').textContent = queue[at + 1] ? 'Next: ' + queue[at + 1].t : '';
+      $('#prev').disabled = at === 0;
+      dial.forEach(b => b.setAttribute('aria-pressed', b.dataset.kind === kind));
+      $$('.tracks button').forEach(b => b.dataset.id === t.id ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     };
-    const load = () => { show(); if (ready) player.loadVideoById(queue[at].dataset.id); };
-    const step = d => { if (queue[at + d]) { at += d; load(); } };
-    const start = (list, i) => {
-      queue = list; at = i; dock.hidden = false; document.body.classList.add('docked'); load();
-      if (player || window.onYouTubeIframeAPIReady) return;
+    const load = () => {
+      show(); clearTimeout(waiting);
+      if (!ready) return connect();
+      player.loadVideoById(queue[at].id);
+      // Phones may refuse to start sound until the video itself is tapped
+      waiting = setTimeout(() => { if (!playing) say('Tap the picture to start'); }, 5000);
+    };
+    const step = d => {
+      at += d;
+      if (at >= queue.length - 1) queue.push(...fill(kind));
+      load();
+    };
+    const tune = (k, first) => {
+      kind = k; queue = fill(k); at = 0; fails = 0;
+      if (first) queue = [first, ...queue.filter(t => t !== first)];
+      load();
+    };
+    const connect = () => {
+      if (window.onYouTubeIframeAPIReady) return;
       window.onYouTubeIframeAPIReady = () => {
-        player = new YT.Player('player', { width: 320, height: 200, host: 'https://www.youtube-nocookie.com', playerVars: { autoplay: 1, playsinline: 1 }, events: {
-          onReady: () => { ready = true; if (!dock.hidden) load(); },
-          onStateChange: e => { if (e.data === 0) step(1); },
-          onError: () => step(1) } });
+        player = new YT.Player('yt', { width: '100%', height: '100%', host: 'https://www.youtube-nocookie.com', playerVars: { playsinline: 1, rel: 0 }, events: {
+          onReady: () => { ready = true; load(); },
+          onStateChange: e => {
+            if (e.data === 1) { fails = 0; clearTimeout(waiting); show(); }
+            if (e.data === 1 || e.data === 2) setPlaying(e.data === 1);
+            if (e.data === 0) step(1);
+          },
+          // Skip a recording that will not play, but stop if several in a row fail
+          onError: () => { if (++fails < 5) step(1); else { setPlaying(false); clearTimeout(waiting); say('YouTube is not playing right now. Please try again later.'); } } } });
       };
+      say('Connecting');
       const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api';
-      s.onerror = () => { $('#now').textContent = 'YouTube did not load. Check your connection and reload the page.'; };
+      s.onerror = () => { delete window.onYouTubeIframeAPIReady; s.remove(); say('YouTube did not load. Check your connection and press play again.'); };
       document.head.append(s);
     };
-    $$('.tracks').forEach(t => {
-      const list = $$('li button', t);
-      list.forEach((b, i) => b.onclick = () => start(list, i));
-      $('.playall', t).onclick = () => start(list, 0);
+    play.onclick = () => {
+      if (!queue.length) return tune(dial[0].dataset.kind);
+      if (!ready) return connect();
+      playing ? player.pauseVideo() : fails >= 5 ? (fails = 0, step(1)) : player.playVideo();
+    };
+    $('#next').onclick = () => queue.length ? step(1) : tune(dial[0].dataset.kind);
+    $('#prev').onclick = () => step(-1);
+    dial.forEach(b => b.onclick = () => tune(b.dataset.kind));
+    $$('.tracks button').forEach(b => b.onclick = () => {
+      const t = tracks.find(t => t.id === b.dataset.id);
+      tune(t.f, t); box.scrollIntoView({ block: 'center' });
     });
-    $('#next').onclick = () => step(1); $('#prev').onclick = () => step(-1);
-    $('#stop').onclick = () => { if (ready) player.stopVideo(); dock.hidden = true; document.body.classList.remove('docked'); };
   }
 })();

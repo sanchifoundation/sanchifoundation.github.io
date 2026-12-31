@@ -20,7 +20,7 @@ permalink: "/short-name/"
 <p>Credits and notes.</p>
 ```
 
-- `form` is one of the names in `_data/forms.yml`. It puts the recording in the right section, and Theatre songs, Music, Talamaddale and Talks also appear on the Listen page.
+- `form` is one of the names in `_data/forms.yml`. It puts the recording in the right section, and Theatre songs, Music, Talamaddale and Talks also play on Sanchi Radio. Every listed recording plays on Sanchi TV.
 - `series` and `year` are optional. `year` is the year of the event.
 - `listed: false` keeps a page at its address but out of the library. It is used where the old site had two posts for one video.
 
