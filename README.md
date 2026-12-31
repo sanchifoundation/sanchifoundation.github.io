@@ -41,6 +41,10 @@ The site opens in Kannada. The button in the header switches to English and the 
 
 Each year is a file in `_reports/`. Replace the text, delete lines from `missing` and `missing_kn` as they are supplied, and set `status` to one of the keys in `_data/report_status.yml`. For a new year, copy the last file and raise `order` by one. `year_from: 2026` lists what the channel published from April 2026 to March 2027.
 
+## Media coverage and awards
+
+The page `/media/` lists `_data/coverage.yml` and `_data/awards.yml`. Copy an entry, change it, and keep the newest first within its group. Add only what has a public link, and only awards for the work of Sanchi or Sanchaya, not a member's awards for other work.
+
 ## Other pages
 
 Pages are the `.html` files in the main folder. Projects are in `_projects/`. Portal links are in `_data/portals.yml`. Email, phone, social links and Razorpay button ids are in `_config.yml`.
