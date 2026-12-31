@@ -43,7 +43,7 @@ Each year is a file in `_reports/`. Replace the text, delete lines from `missing
 
 ## Media coverage and awards
 
-The page `/media/` lists `_data/coverage.yml` and `_data/awards.yml`. Copy an entry, change it, and keep the newest first within its group. Add only what has a public link, and name who received an award.
+The page `/media/` lists `_data/coverage.yml` and `_data/awards.yml`. Copy an entry, change it, and keep the newest first within its group. Add only what has a public link, and only awards for the work of Sanchi or Sanchaya, not a member's awards for other work.
 
 ## Other pages
 
