@@ -14,7 +14,7 @@
 {% feed_meta %}
 <link rel="icon" href="{{ '/assets/img/sanchi-logo.png' | relative_url }}">
 <link rel="preload" href="{{ '/assets/fonts/anek-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body class="{{ page.body_class }}">
 <a class="skip" href="#main">Skip to content</a>
@@ -60,6 +60,6 @@
   </nav>
   <p class="lic">Except where noted, content on this site is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>.<br>Ideation and design: <a href="{{ '/team/' | relative_url }}">Omshivaprakash H L</a>.</p>
 </footer>
-<script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 </body>
 </html>
