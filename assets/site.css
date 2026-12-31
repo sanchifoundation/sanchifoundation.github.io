@@ -59,7 +59,7 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
 .hero form button{flex:0 1 auto;background:var(--haldi);color:var(--black);border:0;min-height:2.75rem;border-radius:3rem;padding:0 1.4em}
 .hero p{text-shadow:0 0 1rem #000}
 
-.forms{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:var(--red)}
+.forms{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:var(--red);width:calc(100% - 2.5rem);max-width:75.5rem;margin:1.25rem auto 0;border-radius:1rem;overflow:hidden}
 .forms a{color:#fff;text-decoration:none;padding:1.1rem .8rem 1rem;display:flex;flex-direction:column;line-height:1.25;border-left:1px solid #ffffff2e}
 .forms a:hover{background:var(--deep)}
 .forms span{color:#fdf0c4;font-size:1.25rem;font-weight:600}
