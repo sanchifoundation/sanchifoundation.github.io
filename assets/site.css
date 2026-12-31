@@ -47,8 +47,8 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
 
 .hero{background:#000;color:#fff;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:min(40rem,82vh);text-align:center}
 .face{position:absolute;bottom:0;height:100%;width:auto;max-width:none}
-.face.l{left:0;-webkit-mask:linear-gradient(90deg,#000 72%,transparent);mask:linear-gradient(90deg,#000 72%,transparent)}
-.face.r{right:0;-webkit-mask:linear-gradient(270deg,#000 72%,transparent);mask:linear-gradient(270deg,#000 72%,transparent)}
+.face.l{left:min(0px,50vw - 45rem);-webkit-mask:linear-gradient(90deg,#000 72%,transparent);mask:linear-gradient(90deg,#000 72%,transparent)}
+.face.r{right:min(0px,50vw - 45rem);-webkit-mask:linear-gradient(270deg,#000 72%,transparent);mask:linear-gradient(270deg,#000 72%,transparent)}
 .hero .inner{position:relative;box-sizing:border-box;width:100%;min-width:0;max-width:35rem;padding:3rem 1.25rem}
 .hero h1{font-size:clamp(2.1rem,3.6vw,3.3rem);margin:0 0 .7em;text-shadow:0 0 1.5rem #000}
 .hero h1 span{display:block;color:var(--haldi);font-size:1.25em;line-height:1.3}
@@ -160,7 +160,7 @@ section.wrap{padding-block:1.5rem 2.5rem}.wrap>h2:first-child{margin-top:1em}
 .foot p{margin:.3em 0}.foot .lic{grid-column:1/-1}
 @media (max-width:62rem){
   .forms{grid-template-columns:repeat(4,1fr)}.work{grid-template-columns:1fr 1fr}
-  .face{height:62%;top:0;bottom:auto}.hero .inner{align-self:end;padding-top:23rem;max-width:40rem}
+  .face{height:62%;top:0;bottom:auto}.face.l{left:0}.face.r{right:0}.hero .inner{align-self:end;padding-top:23rem;max-width:40rem}
   .hero{background:#000}.hero::after{content:"";position:absolute;inset:35% 0 38%;background:linear-gradient(transparent,#000 85%)}.hero .inner{z-index:1}
 }
 @media (max-width:50rem){
