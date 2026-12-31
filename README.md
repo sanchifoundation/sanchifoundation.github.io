@@ -44,4 +44,4 @@ jekyll build && python3 scripts/check.py
 
 ## Moving sanchifoundation.org here
 
-In the repository settings under Pages, set the custom domain to `sanchifoundation.org`, point the domain's DNS at GitHub Pages, and change `url` in `_config.yml`. Old page addresses are kept, so existing links continue to work. Links must stay at the root of a domain, so do not serve the site from a subfolder.
+The site is served at `sanchifoundation.org`, set by the `CNAME` file and `url` in `_config.yml`; DNS is in Cloudflare. Old page addresses are kept, so existing links continue to work. Links must stay at the root of a domain, so do not serve the site from a subfolder.
